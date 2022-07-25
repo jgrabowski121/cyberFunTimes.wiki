@@ -4,7 +4,12 @@
 * Python3
 * `ssh student@10.50.38.211 -Y`
 
+
+
 ### Strings
+
+`#!/usr/bin/python3`  
+
 `myString = "192.168.10.22"`  
 `myList = myString.split(".")`  
 `['192', '168', '10', '22']`  
@@ -27,6 +32,15 @@ set autoinde
 :14d (deletes lines 1-4)  
 :u (undo)    
 :yy (copy)
+
+`#!/usr/bin/python3`
+
+`user_input = input("What is your email adress?  ")`
+
+`chopped = user_input.split(".")`
+
+`print("Good Morning {}, Welcome to usmc.mil".format(chopped[0]))`
+
 
 
 
