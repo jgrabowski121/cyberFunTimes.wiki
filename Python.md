@@ -16,11 +16,10 @@ set number
 filetype indent on  
 set autoinde
 
-:set nonum (no numbers)  
+:set nonu (no numbers)  
 :14d (deletes lines 1-4)  
-:u (undo)  
-:+1  
-:yy copy
+:u (undo)    
+:yy (copy)
 
 
 
