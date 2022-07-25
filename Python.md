@@ -4,6 +4,13 @@
 * Python3
 * `ssh student@10.50.38.211 -Y`
 
+### Strings
+`myString = "192.168.10.22"`  
+`myList = myString.split(".")`  
+`['192', '168', '10', '22']`  
+
+`'.'.join(myList)`  
+`'192.168.10.22'`  
 
 ***
 ## vim config
