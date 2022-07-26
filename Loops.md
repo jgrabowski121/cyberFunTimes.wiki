@@ -15,6 +15,8 @@
 `#!/usr/bin/python3`  
 
 `myList = list(range(20))`  
+`evenList = []`  
+`oddList = []`  
 
 `for num in myList:`  
     `if num % 2:`  
@@ -22,6 +24,8 @@
     `else:`  
         `print("{} is even".format(num))`  
 
+`rint("Even numbers: {}".format(evenList))`  
+`print("Odd numbers:  {}".format(oddList))`  
 
 ***
 
