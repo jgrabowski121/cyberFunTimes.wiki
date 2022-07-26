@@ -101,4 +101,10 @@ elif not user_input % 5:
     print("buzz")
 else: 
     print(user_input)
+
+## Loops
+
+### while
+`while <condition>`  
+
         
