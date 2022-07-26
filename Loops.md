@@ -4,7 +4,6 @@
 
 `while <condition>:`  
 
-
 `count = 0`  
 `while count < 10:`
     `count ++`  
@@ -48,7 +47,4 @@
 `if __name__ == '__main__':`  
     `pass`  
 
-
-
 ***
-
