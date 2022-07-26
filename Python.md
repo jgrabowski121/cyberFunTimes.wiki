@@ -8,31 +8,33 @@
 
 ### Strings
 
-`#!/usr/bin/python3`  
+```
+#!/usr/bin/python3
 
-`myString = "192.168.10.22"`  
-`myList = myString.split(".")`  
-`['192', '168', '10', '22']`  
+myString = "192.168.10.22" 
+myList = myString.split(".")
+['192', '168', '10', '22']
 
-`'.'.join(myList)`  
-`'192.168.10.22'`  
-
+'.'.join(myList)  
+'192.168.10.22'
+```
 ***
 ## vim config
 
-`syntax enable`  
-`set tabstop=4`  
-`set shiftwidth=4`  
-`set expandtab`  
-`set number`  
-`filetype indent on`  
-`set autoinde`  
+```
+syntax enable
+set tabstop=4
+set shiftwidth=4
+set expandtab
+set number
+filetype indent on
+set autoindex  
 
 :set nonu (no numbers)  
 :14d (deletes lines 1-4)  
 :u (undo)    
 :yy (copy)
-
+```
 
 Program to welcome a user after prompting for there email address
 `#!/usr/bin/python3`
