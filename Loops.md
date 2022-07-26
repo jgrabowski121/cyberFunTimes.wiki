@@ -10,6 +10,8 @@
     `count ++`  
     `print("Count: {}".format(count))`  
 
+***
+## for
 
 //Print out even and odd numbers in the list  
 `#!/usr/bin/python3`  
@@ -24,7 +26,7 @@
     `else:`  
         `print("{} is even".format(num))`  
 
-`rint("Even numbers: {}".format(evenList))`  
+`print("Even numbers: {}".format(evenList))`  
 `print("Odd numbers:  {}".format(oddList))`  
 
 ***
