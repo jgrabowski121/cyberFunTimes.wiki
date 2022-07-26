@@ -57,10 +57,5 @@ for count,item in enumerate(myList):
 print(myList)
 
 >> [2,4,6,8,10] 
-
-        
-
-
-
-
+```
 ***
