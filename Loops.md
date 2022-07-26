@@ -1,50 +1,50 @@
 ## while
 
 ***
+```
+while <condition>:
 
-`while <condition>:`  
-
-`count = 0`  
-`while count < 10:`
-    `count ++`  
-    `print("Count: {}".format(count))`  
-
+count = 0  
+while count < 10:  
+    count ++
+    print("Count: {}".format(count))
+```
 ***
 ## for
-
+```
 //Print out even and odd numbers in the list  
-`#!/usr/bin/python3`  
+#!/usr/bin/python3
 
-`myList = list(range(20))`  
-`evenList = []`  
-`oddList = []`  
+myList = list(range(20))
+evenList = []  
+oddList = []  
 
-`for num in myList:`  
-    `if num % 2:`  
-        `print("{} is odd".format(num))`  
-    `else:`  
-        `print("{} is even".format(num))`  
+for num in myList:  
+    if num % 2:  
+        print("{} is odd".format(num))
+    else:  
+        print("{} is even".format(num))
 
-`print("Even numbers: {}".format(evenList))`  
-`print("Odd numbers:  {}".format(oddList))`  
+print("Even numbers: {}".format(evenList)) 
+print("Odd numbers:  {}".format(oddList)) 
+```
+```
+#!/usr/bin/env python3
 
-
-`#!/usr/bin/env python3`  
-
-`def invert(l):`  
-    `x = 0`  
-    `for num in l:`  
-        `l[x] = str(255 - int(num))`  
-        `x += 1`  
-`def inverted(l):`  
-    `y = []`   
-    `x = 0`  
-    `for num in l:`  
-        `y.append(str(255 - int(num)))`  
-        `x += 1` 
-    `return y`  
+def invert(l):
+    x = 0
+    for num in l:
+        l[x] = str(255 - int(num))
+        x += 1
+def inverted(l):  
+    y = [] 
+    x = 0 
+    for num in l:  
+        y.append(str(255 - int(num)))
+        x += 1
+    return y
    
-`if __name__ == '__main__':`  
-    `pass`  
-
+if __name__ == '__main__':  
+    pass
+```
 ***
