@@ -47,4 +47,20 @@ def inverted(l):
 if __name__ == '__main__':  
     pass
 ```
+
+### enumerate
+``` 
+myList = [1,2,3,4,5]
+for count,item in enumerate(myList):
+        myList[count] = item * 2
+
+print(myList)
+
+>> [2,4,6,8,10] 
+
+        
+
+
+
+
 ***
