@@ -68,4 +68,21 @@ Program to welcome a user after prompting for there email address
 ### while
 `while <condition>`  
 
+## containers
+
+### Lists
+***
+```
+primes = [1,2,3,5,7,11,13,19,23,31,37]
+
+primes[0:2]
+>> [1,2] 
+
+numbers = [1,2,3,4,5,6,7,8,9] 
+numbers[0:10:2]
+>> [1,3,5,7,9]
+
+numbers[:2:-1]
+>> [9,8,7,6,5,4]
+```
         
