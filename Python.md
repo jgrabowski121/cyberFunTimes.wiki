@@ -38,15 +38,14 @@ set autoindex
 :yy (copy)
 ```
 
-Program to welcome a user after prompting for there email address
-`#!/usr/bin/python3`
+```
+# Program to welcome a user after prompting for there email address
+#!/usr/bin/python3
 
-`user_input = input("What is your email address?  ")`
-
-`chopped = user_input.split(".")`
-
-`print("Good Morning {}, Welcome to usmc.mil".format(chopped[0]))`
-
+user_input = input("What is your email address?  ")
+chopped = user_input.split(".")
+print("Good Morning {}, Welcome to usmc.mil".format(chopped[0]))
+```
 ### Conditionals
 ```
 if <condition>: 
