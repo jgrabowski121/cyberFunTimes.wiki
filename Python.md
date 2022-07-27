@@ -48,12 +48,13 @@ Program to welcome a user after prompting for there email address
 `print("Good Morning {}, Welcome to usmc.mil".format(chopped[0]))`
 
 ### Conditionals
-`if <condition>:`  
-    `print("my 1st condition")`  
-`elif <condition>:`  
-    `print("my 2nd condition:)`  
-`else:`  
-    `print("Catch all nothing matched")`  
+```
+if <condition>: 
+    print("my 1st condition")
+elif <condition>:
+    print("my 2nd condition:)
+else:
+    print("Catch all nothing matched")
 
 ### Typecasting
 `a = 50`   
