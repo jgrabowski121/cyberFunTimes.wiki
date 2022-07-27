@@ -60,14 +60,7 @@ Program to welcome a user after prompting for there email address
 `str(a)`  
 `a = str(a)`  _Must assign the casted value_  
 
-
-
 ---
-## Loops
-
-### while
-`while <condition>`  
-
 ## Containers
 
 ### Lists
