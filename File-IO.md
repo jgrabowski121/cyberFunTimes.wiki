@@ -20,3 +20,4 @@ with open('text.txt', 'r') as myFile:
     content = myFile.readlines()
     print(content) 
 ```
+
