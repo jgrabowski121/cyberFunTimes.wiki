@@ -68,7 +68,7 @@ Program to welcome a user after prompting for there email address
 ### while
 `while <condition>`  
 
-## containers
+## Containers
 
 ### Lists
 ***
