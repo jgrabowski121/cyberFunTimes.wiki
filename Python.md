@@ -174,9 +174,20 @@ print(myList)
 >> [2,4,6,8,10] 
 ```
 ***
-#### Binary
+### Binary
 ```
+# Get the ASCII value
 msg = 'a'
 ord(msg)
 >> 97
+
+# Convert to Binary
+bin = format(ord(msg), '0>8b')
+>> '01100001'
+
+ordinal = int(bin, 2) #convert back into ordinal 
+>> 97
+
+chr(ordinal)
+>> 'a'
 ```
