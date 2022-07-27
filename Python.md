@@ -55,7 +55,7 @@ elif <condition>:
     print("my 2nd condition:)
 else:
     print("Catch all nothing matched")
-
+```
 ### Typecasting
 `a = 50`   
 `str(a)`  
