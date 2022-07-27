@@ -104,6 +104,16 @@ with open('text.txt', 'r') as myFile:
     content = myFile.readlines()
     print(content) 
 ```
+### Read/ Write
+```
+with open('myfile.txt', 'r') as fp0:
+    contents = fp0.read()
+
+with open('newfile.txt', 'w') as fp1:
+    fp1.write(contents)
+```                             
+
+
 ## Loops
 ## while
 
