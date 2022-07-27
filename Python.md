@@ -107,7 +107,6 @@ with open('text.txt', 'r') as myFile:
 ## Loops
 ## while
 
-***
 ```
 while <condition>:
 
@@ -116,7 +115,6 @@ while count < 10:
     count ++
     print("Count: {}".format(count))
 ```
-***
 ## for
 ```
 //Print out even and odd numbers in the list  
