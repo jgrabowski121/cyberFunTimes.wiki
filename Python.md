@@ -266,3 +266,24 @@ s.intersections(s1)
 
 set(List) # will remove duplicates
 ```
+
+### Dictionary
+myDict = {'I':1, 'V':5, 'X':10}
+myDict[i]
+
+#Print the dictionary's values
+for i in myDict: 
+    print(myDict[i])
+
+
+
+myStr = "the quick brown fox jumps over the lazy dof"
+
+for i in myStr:
+    if i in myDict:
+        myDict[i] += 1
+    else: 
+        myDict[i] = 1
+
+>> counts the occurence of each char
+```
