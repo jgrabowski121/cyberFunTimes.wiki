@@ -80,6 +80,22 @@ numbers[:2:-1]
 ```
 
 ***
+```
+#Given a string, replace every letter with its position in the alphabet.
+# If anything in the text isn't a letter, ignore it and don't return it.
+
+def alphabet_position(text):
+    text_list = []
+    _text = text.upper()
+    #Iterate through the string 
+    for i in _text:
+        if ord(i) < 64 or ord(i) > 90 :
+            continue
+        else:
+            text_list.append(str(ord(i)-64))
+    
+    return ' '.join(map(str, text_list))
+```
 
 ## File IO
 
