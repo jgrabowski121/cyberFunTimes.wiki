@@ -229,3 +229,8 @@ print(add(5,7))
 print(add(1,2,3,4)
 >> 10
 ```
+### Keyword Args
+```
+def myCar(**kwargs):
+...........
+```
