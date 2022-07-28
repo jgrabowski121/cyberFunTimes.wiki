@@ -255,3 +255,14 @@ print(funTime(10))
 >> 52
 ```
 ```
+### Sets
+```
+s = {1,5,7,8,7,5,5,5,5,5}
+>> s
+>> {1,8,5,7}
+s.union(s1)
+s.difference(s1)
+s.intersections(s1)
+
+set(List) # will remove duplicates
+```
