@@ -207,3 +207,13 @@ ordinal = int(bin, 2) #convert back into ordinal
 chr(ordinal)
 >> 'a'
 ```
+
+### Import
+```
+import math
+ print(cos(pi))
+```
+```
+from math import cos,pi
+print(cos(pi))
+```
