@@ -217,3 +217,15 @@ import math
 from math import cos,pi
 print(cos(pi))
 ```
+
+### Variable length args
+```
+def add(*args):
+    print(args)
+    return (sum(args))
+   
+print(add(5,7))
+>> 12
+print(add(1,2,3,4)
+>> 10
+```
