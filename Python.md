@@ -234,3 +234,24 @@ print(add(1,2,3,4)
 def myCar(**kwargs):
 ...........
 ```
+### Lambda
+```
+# Original function
+def inc(n):
+    return 100+ n
+print(inc(25))
+
+# Lambda version
+link = lambda n: n + 100
+
+print(link(25))
+```
+```
+def incrementor(n):
+     return lambda x: x + n
+funTime = incrementor(42)
+
+print(funTime(10))
+>> 52
+```
+```
