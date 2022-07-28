@@ -264,7 +264,8 @@ s.union(s1)
 s.difference(s1)
 s.intersections(s1)
 
-set(List) # will remove duplicates
+set(List) 
+>> will remove duplicates
 ```
 
 ### Dictionary
@@ -287,3 +288,4 @@ for i in myStr:
 
 >> counts the occurence of each char
 ```
+
