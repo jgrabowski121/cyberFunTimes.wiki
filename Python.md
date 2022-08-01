@@ -331,9 +331,9 @@ for i in myStr:
 
 >> counts the occurence of each char
 ```
-```
-#dictionary
 
+### Dictionary
+```
 myDict = {}
 myDict['Pvt'] = 'E-1'
 >>myDict
