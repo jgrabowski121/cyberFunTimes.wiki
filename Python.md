@@ -96,6 +96,34 @@ def alphabet_position(text):
     
     return ' '.join(map(str, text_list))
 ```
+```
+# Write a function that will find all the anagrams of a word from a list
+
+def anagrams(word, words):
+    _word = []
+    _cWord = []
+    _ret = []
+    for i in word:
+        _word.append(i)
+    _word.sort()    
+    print("word")
+    print(_word)
+    
+    for i in words:
+        _cWord = sorted(list(i))
+        print("cWord")
+        print (_cWord)
+        print("word")
+
+        print (_word)
+        if _cWord == _word:
+            _ret.append(i)
+    print(_ret)
+    return _ret
+
+```
+
+
 
 ## File IO
 
@@ -207,6 +235,21 @@ ordinal = int(bin, 2) #convert back into ordinal
 chr(ordinal)
 >> 'a'
 ```
+```
+#Find the missing letter
+def find_missing_letter(chars):
+    temp = ''
+    print(chars)
+    for i, c in enumerate(chars):
+        print(ord(chars[i]))
+       
+        if ord(chars[i]) + 1 == ord(chars[i + 1]):
+            continue
+        else: 
+            return chr(ord(chars[i]) + 1) 
+```
+
+
 
 ### Import
 ```
