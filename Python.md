@@ -331,4 +331,22 @@ for i in myStr:
 
 >> counts the occurence of each char
 ```
+```
+#dictionary
 
+myDict = {}
+myDict['Pvt'] = 'E-1'
+>>myDict
+{'Pvt': 'E-1'}
+for i in myDict:
+    print(myDict[i]) #returns the values
+    print(i) #returns the key
+    
+myDict = {}
+myRoster = ['PFC", 'LCpl', 'LCpl']
+for i in myRoster:
+    if i in myDict:
+        myDict[i] += 1
+    else:
+        myDict[i] = 1
+```
