@@ -139,7 +139,7 @@ sends to the background
 
 ### File Streams
 ```
->1 std in  
->2 std out  
->3 std err  
+1> std in  
+2> std out  
+3> std err  
 ```
