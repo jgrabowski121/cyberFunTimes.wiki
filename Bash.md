@@ -84,6 +84,19 @@ touch -t CCYYMMDDHHMM.SS
 * find -executable
 * find / -maxdepth 2 (current + 1 subdir)
 
+#### print
+~/BASH$ find ./ -iname "*.txt" -printf "%i %file\n"  
+    %i inode  
+    %f filename
 
+#### exec
+find ./ -type -d ls -l {};  
+
+touch ./find/{1..10}.txt
+> creates 1.txt - 9.txt  
+
+# find everything specifying what you dont want
+find ./find/ ~ -name *.txt
+> returns everything that is not a .txt
 
 
