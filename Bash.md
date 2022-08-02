@@ -119,4 +119,27 @@ tail /etc/psswd | cut -d: 01
 
 #### & 
 sends to the background
-#### ; Evivalent of hitting enter and putting the code on the next line
+
+#### ; 
+> Equivalent of hitting enter and putting the code on the next line  
+
+#### / 
+> continue text on the same line
+
+#### || 
+> or
+
+#### && 
+> and
+#### >
+> replace
+#### >> 
+> append
+
+
+### File Streams
+```
+>1 std in  
+>2 std out  
+>3 std err  
+```
