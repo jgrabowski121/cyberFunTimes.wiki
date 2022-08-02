@@ -54,6 +54,12 @@ creates a symbolic link from file2 to file1
 ##### ln file hardlink
 creates a hardlink to file: if orig file is removed the hardlink will remain  
 must be on the same hard drive
+```
+touch <-m>    
+-m (only modification time)
+touch <filename1> -r <filename2> 
+touch -t CCYYMMDDHHMM.SS
+```
 #### filepaths
 * ~/ represents your home directory
 * . current dir
@@ -66,3 +72,18 @@ must be on the same hard drive
 * declaration $
 * ls -lisa shows hidden files
 * $/HOME/bash.rc contains users system startup variables/ alias
+#### Locating on our system
+* locate <key>
+* whereis man > returns a filepath
+* find -name bad.txt > will be specific (can use *)
+* find -iname > case insensitive
+* find / -iname > will start at root
+* find -type f -name bad* > will search for a file
+* find -mtime 2 > modified within two days
+* find -empty > shows empty files in current dir
+* find -executable
+* find / -maxdepth 2 (current + 1 subdir)
+
+
+
+
