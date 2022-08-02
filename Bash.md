@@ -30,6 +30,12 @@
 ***
 #### touch
 create a file
+```
+touch <-m>    
+-m (only modification time)
+touch <filename1> -r <filename2> 
+touch -t CCYYMMDDHHMM.SS
+```
 #### file <filename>
 attempts to read a file
 #### ls -la
@@ -37,16 +43,17 @@ shows files with timestamp
 #### manipulate the timestamp
 #### cp
 #### mv
-```
-touch <-m>    
--m (only modification time)
-touch <filename1> -r <filename2> 
-touch -t CCYYMMDDHHMM.SS
-```
+#### rm *.txt
+will remove any .txt files
  
 ##### ls
 * blue: Dir 
 * green: executable
+##### ls -s <file> <file2>
+creates a symbolic link from file2 to file1
+##### ln file hardlink
+creates a hardlink to file: if orig file is removed the hardlink will remain  
+must be on the same hard drive
 #### filepaths
 * ~/ represents your home directory
 * . current dir
@@ -58,5 +65,4 @@ touch -t CCYYMMDDHHMM.SS
 #### Variables
 * declaration $
 * ls -lisa shows hidden files
-* $/HOME/bash.rc contains users system startup variables/ aliases
-
+* $/HOME/bash.rc contains users system startup variables/ alias
