@@ -90,13 +90,26 @@ touch -t CCYYMMDDHHMM.SS
     %f filename
 
 #### exec
-find ./ -type -d ls -l {};  
+`find ./ -type -d ls -l {};`  
 
-touch ./find/{1..10}.txt
+`touch ./find/{1..10}.txt`  
 > creates 1.txt - 9.txt  
 
-# find everything specifying what you dont want
-find ./find/ ~ -name *.txt
-> returns everything that is not a .txt
+# find everything specifying what you dont want  
+`find ./find/ ~ -name *.txt`  
+> returns everything that is not a .txt  
 
+#### grep
+searches for a pattern and returns it
 
+#### egrep
+> -i ignore case
+
+cat /etc/passwd | egrep -o "/home/.*"
+> prints the match and anything that follows
+
+cat /etc/passwd | egrep ":[0-9]{5}"
+> includes 5 digits
+-C<#> print lines above and below
+-A after
+-Before
