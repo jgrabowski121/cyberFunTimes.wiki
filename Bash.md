@@ -113,3 +113,10 @@ cat /etc/passwd | egrep ":[0-9]{5}"
 -C<#> print lines above and below
 -A after
 -Before
+
+#### cut
+tail /etc/psswd | cut -d: 01
+
+#### & 
+sends to the background
+#### ; Evivalent of hitting enter and putting the code on the next line
