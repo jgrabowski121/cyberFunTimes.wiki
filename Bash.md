@@ -156,3 +156,12 @@ prints contents with line numbers
 
 `sort -o ~/bevSorted ~/beverages`  
 > output to bevSorted   
+
+### sed
+```
+sed 's/tes/coffee` tea.txt # first instance of tea on each line
+sed 's/tes/coffee/g` tea.txt # every instance of tea on each line  
+sed '5 s/tes/coffee` tea.txt # first instance of tea on line 5
+sed '5 s/tes/coffee/g` tea.txt # every instance of tea on line 5 
+```
+  
