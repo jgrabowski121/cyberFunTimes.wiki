@@ -144,4 +144,15 @@ sends to the background
 2> std out  
 3> std err  
 ```
+### awk
+`awk '{print NR,$0}' coffee.txt`  
+prints contents with line numbers  
+`awk 'NR==3, NR==8 {print NR,$0}` coffee.txt  # prints lines 3-8`
 
+`tail /etc/passwd | awk -F: '{print $NF}' > NF prints the last field, -F: delimits by :`  
+
+`ls -l  $HOME/CUT/ | cut -d' ' -f6-9 | awk -F' ' 'BEGIN {OFS=":"}{print $1,$2,$3}'`  
+> break it apart and join back together  
+
+`sort -o ~/bevSorted ~/beverages`  
+> output to bevSorted   
