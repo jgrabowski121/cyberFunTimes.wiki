@@ -235,6 +235,9 @@ sort ~/beverages | uniq -i -c | sort -nr
       1 1sprite
 
 ```
-
+```
+computer=$(hostname)
+echo $hostname
+```
 
 
