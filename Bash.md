@@ -164,4 +164,77 @@ sed 's/tes/coffee/g` tea.txt # every instance of tea on each line
 sed '5 s/tes/coffee` tea.txt # first instance of tea on line 5
 sed '5 s/tes/coffee/g` tea.txt # every instance of tea on line 5 
 ```
-  
+### sort
+```
+sort ~/beverages | uniq -c 
+      1 1sprite
+      1 7wine
+      1 Aaa
+      1 Bbb
+      1 Jameson 
+      1 Maker's Mark
+      1 a
+      1 aA 
+      1 aAA
+      2 aaAA
+      1 apple juice
+      1 bB
+      3 bb
+      1 booze
+      1 latte
+      1 milk
+      1 orange juice
+      1 soda
+      1 tea
+      1 water
+
+```
+```
+sort ~/beverages | uniq -c | sort -nr
+      3 bb
+      2 aaAA
+      1 water
+      1 tea
+      1 soda
+      1 orange juice
+      1 milk
+      1 latte
+      1 booze
+      1 bB
+      1 apple juice
+      1 aAA
+      1 aA 
+      1 a
+      1 Maker's Mark
+      1 Jameson 
+      1 Bbb
+      1 Aaa
+      1 7wine
+      1 1sprite
+```
+```
+sort ~/beverages | uniq -i -c | sort -nr
+      4 bB
+      2 aaAA
+      1 water
+      1 tea
+      1 soda
+      1 orange juice
+      1 milk
+      1 latte
+      1 booze
+      1 apple juice
+      1 aAA
+      1 aA 
+      1 a
+      1 Maker's Mark
+      1 Jameson 
+      1 Bbb
+      1 Aaa
+      1 7wine
+      1 1sprite
+
+```
+
+
+
