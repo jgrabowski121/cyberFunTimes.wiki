@@ -95,8 +95,9 @@ touch -t CCYYMMDDHHMM.SS
 `touch ./find/{1..10}.txt`  
 > creates 1.txt - 9.txt  
 
-# find everything specifying what you dont want  
 `find ./find/ ~ -name *.txt`  
+ find everything specifying what you dont want  
+
 > returns everything that is not a .txt  
 
 #### grep
