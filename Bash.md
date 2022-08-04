@@ -239,5 +239,47 @@ sort ~/beverages | uniq -i -c | sort -nr
 computer=$(hostname)
 echo $hostname
 ```
+### Variables
+```
+var_a = " Hello World"
+echo $var_a
+>Hello World
+```
+Number of arguements passed: $#
+Script name is: $0
+2nd arguement passed: $2
+Arguements passed to the script are: $*
+Exit status of the last command that executed sucessfully:
+
+```
+#!/bin/bash 
+# This is a basic function
+
+function f1 {
+    echo Hello I\'m, funciton 1
+    echo Bye!
+}
+
+function f2 { echo Hello I\'m function 2; echo Bye! Bye!; }
+f3 () {
+    echo Hello I\'m funtion 3
+    echo Bye!!!
+}
+f4 () { echo Hello I\'m function 4; echo Bye!! Bye!!; }
+
+f1
+f2
+f3
+f4
+
+>Hello I'm, function 1
+>Bye!
+>Hello I'm function 2
+>Bye! Bye!
+>Hello I'm function 3
+>Bye!!!
+>Hello I'm function 4
+>Bye!! Bye!!
 
 
+```
