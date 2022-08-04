@@ -239,6 +239,22 @@ sort ~/beverages | uniq -i -c | sort -nr
 computer=$(hostname)
 echo $hostname
 ```
+### Control Structures
+```
+#!/bin/bash
+function test_shadow () {
+if [ -e /etc/shadow ];
+then
+    echo "shadow exists"
+else
+    echo "shadow isnt found"
+fi
+}
+test_shadow
+
+> shadow exists
+```
+
 ### Variables
 ```
 var_a = " Hello World"
@@ -280,6 +296,5 @@ f4
 >Bye!!!
 >Hello I'm function 4
 >Bye!! Bye!!
-
 
 ```
