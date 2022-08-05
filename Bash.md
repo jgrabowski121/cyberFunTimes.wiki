@@ -311,3 +311,30 @@ else
 echo $1, $2, $3;
 fi
 ```
+#### Loops
+##### While
+
+```
+while [ condition ]  
+do  
+    commands
+done
+```
+##### For
+```
+for var in <list>
+do
+    commands
+done
+```
+##### until
+```
+until <test
+do 
+    commands
+done
+```
+
+
+
+
