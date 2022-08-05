@@ -334,7 +334,65 @@ do
     commands
 done
 ```
+##### Examples
+```
+counter = 1
+while [[ $counter -le 10 ]]
+do 
+    echo $counter
+    counter=`expr $counter + 1`
+done
 
+>1
+ 2
+ 3
+ 4
+ ...
+ 10
+```
+```
+names='Mike Lola Kim Dug Sherrly Vince Deez'
+for name in $names
+do
+    echo $name
+done
+echo All Done
+```
+```
+for value in {1..20}
+do 
+    echo $value
+done
 
+> 1
+  2
+  ...
+  20
+```
+#### Select
+```
+select var in <lists>
+do
+    commands
+done
+```
+```
+names='Nicki Jamie Rollie Rotty Nkenesliw Sam Folkawrr'
+select name in $names
+do
+    if [[ $name == 'Quit' ]]
+    then 
+        break
+    fi
+    echo Hello $name
+done
+echo Bye quitter
 
+> 1) Nicki      3) Rollie	    5) Nkenesliw  7) Folkawrr
+  2) Jamie      4) Rotty	    6) Sam
+  #? 
+2
+> Hello Jamie
+```
 
+```
