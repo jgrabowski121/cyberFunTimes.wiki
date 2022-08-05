@@ -298,3 +298,16 @@ f4
 >Bye!! Bye!!
 
 ```
+#### useful things and stuff
+```
+#PID of the shell
+echo $$
+# Name of the script
+echo $0
+
+if [[ $# -lt 3 ]]; then 
+echo "usage: bash $0 arg1 arg2 arg3";
+else
+echo $1, $2, $3;
+fi
+```
