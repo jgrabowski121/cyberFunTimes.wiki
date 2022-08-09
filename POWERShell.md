@@ -71,7 +71,22 @@ REMARKS
     For technical information, type: "get-help Update-Help -full".
     For online help, type: "get-help Update-Help -online"
 ```
+#### Function Parameters 
+```
+$input Enumerates all input passed to a function
 
+$_ Contains the current object in the pipeline object
+$args Contains an array of undeclared variables
+
+$PROFILE contains the full path of the PS profile for the current user and the current host application
+
+$null
+$true
+$false
+#Environmental vars are owned and maintained by the OS
+PS C:\windows\system32> $env:HOMEPATH
+\Users\student
+```
 ```
 Get-ChildItem -path C:\ -recurse -filter *.pf -name
 # Switch Parameter: Boolean in nature. When used, the parameter is turned on
@@ -113,15 +128,16 @@ Function        Get-NetFirewallSecurityFilter                      2.0.0.0    Ne
 Function        Get-NetFirewallServiceFilter                       2.0.0.0    NetSecurity                                                                  
 Function        Get-NetFirewallSetting                             2.0.0.0    NetSecurity               
 ```
-###ACTIVITY: Find Cmdlets
+### ACTIVITY: Find Cmdlets
 ```
-Ensure that you have the latest copy of help by updating your help system.
+#Q1 Ensure that you have the latest copy of help by updating your help system.
 
 > update-help -Force
 
-Which cmdlets deal with the viewing/manipulating of processes?
+#Q2 Which cmdlets deal with the viewing/manipulating of processes?
 
 > get-command *process*
+> get-command -noun process
                                           
 Cmdlet          ConvertTo-ProcessMitigationPolicy                  1.0.12     ProcessMitigations                                       
 Cmdlet          Debug-Process                                      3.1.0.0    Microsoft.PowerShell.Management                          
@@ -135,10 +151,10 @@ Cmdlet          Start-Process                                      3.1.0.0    Mi
 Cmdlet          Stop-Process                                       3.1.0.0    Microsoft.PowerShell.Management                          
 Cmdlet          Wait-Process
 
-Display a list of services installed on your local computer.
+#Q3 Display a list of services installed on your local computer.
 > get-service
 
-What cmdlets are used to write or output objects or text to the screen?
+#Q4 What cmdlets are used to write or output objects or text to the screen?
 
     Write-Debug 
     Write-Error 
@@ -148,7 +164,7 @@ What cmdlets are used to write or output objects or text to the screen?
     Write-Verbose 
     Write-Warning
 
-What cmdlets can be used to create, modify, list, and delete variables?
+#Q5 What cmdlets can be used to create, modify, list, and delete variables?
 
 Cmdlet          Clear-Variable                                     3.1.0.0    Microsoft.PowerShell.Utility                             
 Cmdlet          Get-Variable                                       3.1.0.0    Microsoft.PowerShell.Utility                             
@@ -156,11 +172,105 @@ Cmdlet          New-Variable                                       3.1.0.0    Mi
 Cmdlet          Remove-Variable                                    3.1.0.0    Microsoft.PowerShell.Utility                             
 Cmdlet          Set-Variable                 
 
-What cmdlet can be used, other than Get-Help, to find and list other cmdlets?
+#Q6 What cmdlet can be used, other than Get-Help, to find and list other cmdlets?
 
 > man <cmdlets>
 
-Find the cmdlet that is used to prompt the user for input.
+#Q7 Find the cmdlet that is used to prompt the user for input.
 > read-host
 
+```
+#### Alias
+```
+# Note: Alias is only good for the current PS sessionex
+
+#create alias
+set-alias dora explorer.exe
+
+delete alias
+del alias:dora
+```
+### Activity 2
+```
+# Q1 Display a list of running processes.
+get-process
+
+
+# Q2 Display a list of all running processes that start with the letter "s".
+Get-Process s*
+
+# Q3 Find the cmdlet and its purpose for the following aliases:
+
+#a. gal
+> get-alias gal
+NAME
+    Get-Alias
+    
+SYNOPSIS
+    Gets the aliases for the current session.
+
+#b. dir
+> get-alias dir
+NAME
+    Get-ChildItem
+    
+SYNOPSIS
+    Gets the items and child items in one or more specified locations.
+
+#c. echo
+NAME
+    Write-Output
+    
+SYNOPSIS
+    Writes the specified objects to the pipeline. If `Write-Output` is the last command in the pipeline, the objects are displayed in 
+    the console.
+    
+
+#d. ?
+Where-Object
+
+#e. %
+ForEach-Object
+
+#f ft
+format-table
+
+
+# Q4 Display a list of Windows Firewall Rules.
+show-netFirewallRule
+
+# Q5 Create a new alias called "gh" for the cmdlet "Get-Help"
+
+set-alias gh get-help
+```
+
+#### Variables
+```
+        Python    Bash    PoSh
+init    var       var     $var
+call    var       $var    $var
+```
+```
+PS C:\windows\system32> $var1,$var2 = 65535,-1
+
+PS C:\windows\system32> $var1
+65535
+
+PS C:\windows\system32> $var2
+-1
+
+PS C:\windows\system32> 
+```
+```
+PS C:\windows\system32> $var3,$var4,$var5 = 3
+
+PS C:\windows\system32> $var3
+3
+```
+```
+PS C:\windows\system32> Get-Variable var1
+
+Name                           Value                                      `                                                             
+----                           -----                                                                                                   
+var1                           65535   
 ```
