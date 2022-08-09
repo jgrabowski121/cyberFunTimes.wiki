@@ -92,3 +92,75 @@ Running  Dnscache           DNS Client
 Running  Power              power  
 
 ```
+```
+Get-Command -noun *item*
+Get-Command -verb get
+Get-Command fire*
+
+PS C:\windows\system32> Get-Command get-*fire*
+
+CommandType     Name                                               Version    Source                                                                       
+-----------     ----                                               -------    ------                                                                       
+Function        Get-NetFirewallAddressFilter                       2.0.0.0    NetSecurity                                                                  
+Function        Get-NetFirewallApplicationFilter                   2.0.0.0    NetSecurity                                                                  
+Function        Get-NetFirewallDynamicKeywordAddress               2.0.0.0    NetSecurity                                                                  
+Function        Get-NetFirewallInterfaceFilter                     2.0.0.0    NetSecurity                                                                  
+Function        Get-NetFirewallInterfaceTypeFilter                 2.0.0.0    NetSecurity                                                                  
+Function        Get-NetFirewallPortFilter                          2.0.0.0    NetSecurity                                                                  
+Function        Get-NetFirewallProfile                             2.0.0.0    NetSecurity                                                                  
+Function        Get-NetFirewallRule                                2.0.0.0    NetSecurity                                                                  
+Function        Get-NetFirewallSecurityFilter                      2.0.0.0    NetSecurity                                                                  
+Function        Get-NetFirewallServiceFilter                       2.0.0.0    NetSecurity                                                                  
+Function        Get-NetFirewallSetting                             2.0.0.0    NetSecurity               
+```
+###ACTIVITY: Find Cmdlets
+```
+Ensure that you have the latest copy of help by updating your help system.
+
+> update-help -Force
+
+Which cmdlets deal with the viewing/manipulating of processes?
+
+> get-command *process*
+                                          
+Cmdlet          ConvertTo-ProcessMitigationPolicy                  1.0.12     ProcessMitigations                                       
+Cmdlet          Debug-Process                                      3.1.0.0    Microsoft.PowerShell.Management                          
+Cmdlet          Enter-PSHostProcess                                3.0.0.0    Microsoft.PowerShell.Core                                
+Cmdlet          Exit-PSHostProcess                                 3.0.0.0    Microsoft.PowerShell.Core                                
+Cmdlet          Get-Process                                        3.1.0.0    Microsoft.PowerShell.Management                          
+Cmdlet          Get-ProcessMitigation                              1.0.12     ProcessMitigations                                       
+Cmdlet          Get-PSHostProcessInfo                              3.0.0.0    Microsoft.PowerShell.Core                                
+Cmdlet          Set-ProcessMitigation                              1.0.12     ProcessMitigations                                       
+Cmdlet          Start-Process                                      3.1.0.0    Microsoft.PowerShell.Management                          
+Cmdlet          Stop-Process                                       3.1.0.0    Microsoft.PowerShell.Management                          
+Cmdlet          Wait-Process
+
+Display a list of services installed on your local computer.
+> get-service
+
+What cmdlets are used to write or output objects or text to the screen?
+
+    Write-Debug 
+    Write-Error 
+    Write-Host 
+    Write-Information 
+    Write-Progress 
+    Write-Verbose 
+    Write-Warning
+
+What cmdlets can be used to create, modify, list, and delete variables?
+
+Cmdlet          Clear-Variable                                     3.1.0.0    Microsoft.PowerShell.Utility                             
+Cmdlet          Get-Variable                                       3.1.0.0    Microsoft.PowerShell.Utility                             
+Cmdlet          New-Variable                                       3.1.0.0    Microsoft.PowerShell.Utility                             
+Cmdlet          Remove-Variable                                    3.1.0.0    Microsoft.PowerShell.Utility                             
+Cmdlet          Set-Variable                 
+
+What cmdlet can be used, other than Get-Help, to find and list other cmdlets?
+
+> man <cmdlets>
+
+Find the cmdlet that is used to prompt the user for input.
+> read-host
+
+```
