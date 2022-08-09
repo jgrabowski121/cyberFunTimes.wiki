@@ -128,7 +128,7 @@ Function        Get-NetFirewallSecurityFilter                      2.0.0.0    Ne
 Function        Get-NetFirewallServiceFilter                       2.0.0.0    NetSecurity                                                                  
 Function        Get-NetFirewallSetting                             2.0.0.0    NetSecurity               
 ```
-### ACTIVITY: Find Cmdlets
+#### ACTIVITY 1: Find Cmdlets
 ```
 #Q1 Ensure that you have the latest copy of help by updating your help system.
 
@@ -190,7 +190,7 @@ set-alias dora explorer.exe
 delete alias
 del alias:dora
 ```
-### Activity 2
+#### Activity 2
 ```
 # Q1 Display a list of running processes.
 get-process
@@ -302,4 +302,37 @@ Int32
 
 PS C:\windows\system32> [int]0xFF
 255
+```
+
+#### ACTIVITY 3: Variables
+```
+# Create a variable called "var1" that holds a random number between 25-50.
+$var1 = Get-Random -Minimum 25 -Maximum 50
+
+# Create a variable called "var2" that holds a random number between 1-10.
+$var2 = Get-Random -Minimum 1 -Maximum 10 
+
+# Create a variable called "sum" that holds the sum of var1 and var2.
+$sum = $var1 + $var2
+
+# Create a variable called "sub" that holds the difference of var1 and var2.
+$sub = $var1-$var2
+
+# Create a variable called "prod" that holds the product of var1 and var2.
+$prod = $var1 * $var2
+
+# Create a variable called "quo" that holds the quotient of var1 and var2.
+$quo = $var1 / $var2
+
+# Replace the variables in text with their values in the following format:
+# "var1" + "var2" = "sum"
+Write-Host $var1 + $var2 = $sum
+
+# Replace the variables in text with their values in the following format:
+# "var1" - "var2" = "sub"
+Write-Host $var1 - $var2 = $sub
+
+# Replace the variables in text with their values in the following format:
+# "var1" * "var2" = "prod"
+Write-Host $var1 * $var2 = $prod
 ```
