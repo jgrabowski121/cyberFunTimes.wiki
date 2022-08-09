@@ -391,7 +391,32 @@ Human View
 $nested[2] = 1,2,3
 $nested[3][1] = 2
 ```
+#### Activity 4
+Reverse Arrays
 
+* Create an *array* containing a range with a random starting and stopping point.  The _starting point_ will be a random number from -10 through 0.  
+The _ending point_ will be a random number from 1 through 20.  
 
+[NOTE]
+For example, if the first random number is -3, and the second random number is 2, your *array* will be -3, -2, -1, 0, 1, 2 
 
+* Create a *variable* that contains the contents of the _array_ in _reverse_
 
+[NOTE]
+Using the above example, your *reversed array* will be 2, 1, 0, -1, -2, -3
+
+```
+$start =  Get-Random -Minimum -10 -Maximum 0
+$end =  Get-Random -Minimum 1 -Maximum 20
+
+$array = $start..$end
+
+$rever_array=@()
+
+echo $array
+echo ""
+
+for ($i = 0; $i -lt $array.length; ++$i) {
+echo $array[$array.Length -1 - $i]
+}
+```
