@@ -305,6 +305,30 @@ PS C:\windows\system32> [int]0xFF
 ```
 
 #### ACTIVITY 3: Variables
+
+. Create a variable called "var1" that holds a random number between 25-50.
+
+. Create a variable called "var2" that holds a random number between 1-10.
+
+. Create a variable called "sum" that holds the sum of var1 and var2.
+
+. Create a variable called "sub" that holds the difference of var1 and var2.
+
+. Create a variable called "prod" that holds the product of var1 and var2.
+
+. Create a variable called "quo" that holds the quotient of var1 and var2.
+
+. Replace the variables in text with their values in the following format:
+.. "var1" + "var2" = "sum"
+
+. Replace the variables in text with their values in the following format:
+.. "var1" - "var2" = "sub"
+
+. Replace the variables in text with their values in the following format:
+.. "var1" * "var2" = "prod"
+
+. Replace the variables in text with their values in the following format:
+.. "var1" / "var2" = "quo"
 ```
 # Create a variable called "var1" that holds a random number between 25-50.
 $var1 = Get-Random -Minimum 25 -Maximum 50
@@ -417,6 +441,8 @@ echo $array
 echo ""
 
 for ($i = 0; $i -lt $array.length; ++$i) {
-echo $array[$array.Length -1 - $i]
+$rever_array += $array[$array.Length -1 - $i]
 }
+
+echo $rever_array
 ```
