@@ -273,4 +273,33 @@ PS C:\windows\system32> Get-Variable var1
 Name                           Value                                      `                                                             
 ----                           -----                                                                                                   
 var1                           65535   
+
+# delete a variable
+del variable:var1
+
+```
+###### Typecasting
+```
+PS C:\windows\system32> $int = "sumthing"
+PS C:\windows\system32> $int
+sumthing
+
+PS C:\windows\system32> $int.GetType().name
+String
+
+PS C:\windows\system32> $int = 4
+PS C:\windows\system32> $int.GetType().name
+Int32
+
+PS C:\windows\system32> [int]$int2 = 42
+PS C:\windows\system32> $int2.GetType().name
+Int32
+
+#### Commoon typecasts
+[int]
+[string]
+[array]
+
+PS C:\windows\system32> [int]0xFF
+255
 ```
