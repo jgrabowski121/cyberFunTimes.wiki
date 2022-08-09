@@ -128,7 +128,7 @@ Function        Get-NetFirewallSecurityFilter                      2.0.0.0    Ne
 Function        Get-NetFirewallServiceFilter                       2.0.0.0    NetSecurity                                                                  
 Function        Get-NetFirewallSetting                             2.0.0.0    NetSecurity               
 ```
-#### ACTIVITY 1: Find Cmdlets
+#### Activity 1: Find Cmdlets
 ```
 #Q1 Ensure that you have the latest copy of help by updating your help system.
 
@@ -336,3 +336,62 @@ Write-Host $var1 - $var2 = $sub
 # "var1" * "var2" = "prod"
 Write-Host $var1 * $var2 = $prod
 ```
+#### Arrays
+```
+# Empty array
+$array = @()
+[array]$blank_array = ""
+
+# Initialized Array
+$number_arr = 4,5,6
+
+# Check if array is iempty
+if ( $array.count -eq 0 ) { write-host "Empty" }
+
+# Check if it is an array
+$array.GetType().basetype.name
+$x = "waifu for lifu"
+
+$array -is [array]
+>True
+
+$x -is [array]
+False
+
+$number_arr.count
+3
+```
+###### Polymorphic Arrays
+```
+$poly_arr = (Get-ComputerInfo) , "help me, im trapped" , 6472
+$poly_arr.count
+> 3 # note the result of the command is one element in the array
+
+$poly_arr[1]
+> help me, im trapped
+```
+###### Sequential numbers
+```
+$seq_nums= 4..50
+$seq_nums[-1]
+50
+$seq_nums[1,48,20,4]
+```
+###### Jagged Arrays
+```
+# PS Interp
+{@,!,{1,2,3},#}
+
+Human View
+#,$null,$null,
+!,$null,$null,
+1,     1,   3,
+#,#null,$null,
+
+$nested[2] = 1,2,3
+$nested[3][1] = 2
+```
+
+
+
+
