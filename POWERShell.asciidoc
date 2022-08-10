@@ -3,7 +3,7 @@
 -Force
 -ErrorAction  <Continue> <Ignore> <Inquire> <SilentlyContinue> <Stop> <Suspend>
 ```
-#### man
+## man
 ```
 man update-help
 get-help update-help
@@ -446,3 +446,118 @@ $rever_array += $array[$array.Length -1 - $i]
 
 echo $rever_array
 ```
+```
+$start =  Get-Random -Minimum -10 -Maximum 0
+$end =  Get-Random -Minimum 1 -Maximum 20
+
+$array = $start..$end
+$rever_array=@()
+
+$rever = $array[($array.length-1)..0]
+$rever
+```
+#### Hash Tables
+###### Manual Hash Tables Creation
+```
+PS C:\windows\system32> $hashy=@{key="vale" ; key2="value2" }
+
+PS C:\windows\system32> $hashy
+
+Name                           Value                                                                                                                                                    
+----                           -----                                                                                                                                                    
+key                            vale                                                                                                                                                     
+key2                           value2  
+```
+###### Adding a Key-Value pair 
+```
+$another= @{}
+PS C:\windows\system32> $another.GetType().name
+Hashtable
+
+PS C:\windows\system32> $another.IS_Anime = "yes"
+
+PS C:\windows\system32> $another
+
+Name                           Value                                                                                                                                                    
+----                           -----                                                                                                                                                    
+IS_Anime                       yes  
+
+
+PS C:\windows\system32> $another["IS_Good"] = "depends"
+
+PS C:\windows\system32> $another
+
+Name                           Value                                                                                                                                                    
+----                           -----                                                                                                                                                    
+IS_Good                        depends                                                                                                                                                  
+IS_Anime                       yes   
+
+PS C:\windows\system32> $another.add("OPM","Saitama")
+
+PS C:\windows\system32> $another
+
+Name                           Value                                                                                                                                                    
+----                           -----                                                                                                                                                    
+IS_Good                        depends                                                                                                                                                  
+IS_Anime                       yes                                                                                                                                                      
+OPM                            Saitama   
+
+PS C:\windows\system32> $hashy.values
+vale
+value2
+```
+
+###### Ordered Hash Table
+`$employee1 = [ordered]@{}`  
+
+#### ACTIVITY 5: Arrays & Hash Tables
+
+:doctype: book
+:toc: auto
+
+= ACTIVITY: Arrays & Hash Tables
+
+Create two empty hash tables with the following names:
+
+.  employee1
+.  employee2
+
+Using the following table of key-value pairs, apply each key-value to the empty hash tables.
+
+.keys and values
+[options="header"]
+|====
+^|First ^|Last ^| ID ^| Job
+^|Mary ^|Hopper ^|001 ^|Software Developer
+^|John ^|Williams ^|002 ^|Web Developer
+|====
+
+IMPORTANT
+
+The keys on the first row of the table while the values are on the first column of the table
+
+Now add a new key called *Username* which holds a contraction of the employee's first initial then last name then ID. (i.e. mhopper001).
+
+Mary got promoted to "Software Lead" so the job key for Mary needs to be changed to "Software Lead"
+
+Create a new hash table called *"employee3"* that contains the following values with the respective keys.
+
+.employee3
+[options="header"]
+|====
+^|First ^|Last ^|ID ^|Job
+^|Alex ^|Moran ^|003 ^|Software Developer
+|====
+
+Add a new key called "Status" that holds the values:
+
+.Status
+[options="header"]
+|====
+^|Mary ^|John ^|Alex
+^|Management ^|Intermediate ^|Entry Level
+|====
+
+Make sure you use both dot notation and square brackets to manipulate your hash tables.
+
+
