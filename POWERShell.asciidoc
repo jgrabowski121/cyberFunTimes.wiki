@@ -799,19 +799,6 @@ Stopped  SharedAccess       Internet Connection Sharing (ICS)
 Stopped  SharedRealitySvc   Spatial Data Service                  
 ```
 
-
-#### Activity 6: The Pipeline Activity
-
-. Display the start time of the earliest and latest running processes
-
-. Identify a cmdlet that returns the current date and time then using this cmdlet and Select-object, display only the current day of the week
-
-. Identify a cmdlet that displays a list of installed hotfixes.
-
-. Extend the expression to sort the list by install date, and display only the install date and hotfix ID.
-
-. Extend the expression further, but this time sort by description, include description, hotfix ID, and install Date.
-
 #### Sorting ASCII
 ```
 
@@ -845,6 +832,7 @@ PS C:\windows\system32> 1..10 | Sort-Object -property { Get-Random }
 1
 
 ```
+
 #### Filtering results
 ```
 PS C:\windows\system32> Get-Service | Where-Object {$_.status -eq "Running"}
@@ -893,6 +881,25 @@ Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName
     612      29    20556      65460       1.09   5296   2 StartMenuExperienceHost            
 ```
 ```
+# Print proc with start times
+PS C:\windows\system32> Get-Process | Where-Object processname -ne "Idle" | Sort-Object starttime | Select-Object -Last 10 | Format-Table ProcessName, StartTime
+
+ProcessName         StartTime           
+-----------         ---------           
+OneDrive            8/10/2022 8:24:02 AM
+powershell_ise      8/10/2022 8:24:08 AM
+svchost             8/10/2022 8:24:08 AM
+powershell_ise      8/10/2022 8:24:10 AM
+svchost             8/10/2022 8:25:32 AM
+ShellExperienceHost 8/10/2022 8:25:51 AM
+RuntimeBroker       8/10/2022 8:25:51 AM
+UserOOBEBroker      8/10/2022 8:33:50 AM
+Microsoft.Photos    8/10/2022 8:55:11 AM
+RuntimeBroker       8/10/2022 8:55:17 AM
+```
+
+
+```
 PS C:\windows\system32> Get-Process | Select-Object -First 10
 
 Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName                                                                                                                   
@@ -908,6 +915,20 @@ Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName
      36       5     1436       3588       0.63    852   0 fontdrvhost                                                                                                                   
      36       5     1276       3424       0.56    860   1 fontdrvhost   
 ```
+
+##### Measuring Ojects
+```
+PS C:\windows\system32> Get-ChildItem | Measure-Object Length -Average -Maximum -Minimum -Sum
+
+
+Count    : 4375
+Average  : 427357.672457143
+Sum      : 1869689817
+Maximum  : 144534560
+Minimum  : 33
+Property : Length
+```
+
 #### Removing the table header
 ```
 #Normal output
@@ -923,8 +944,142 @@ Handles
 # Removing header
 PS C:\windows\system32> Get-Process svchost | Select-Object -ExpandProperty handles
 333
-115
+1151291
+219
+1037
+208
 799
 166
+```
+
+##### Get Unique
+```
+PS C:\windows\system32> 
+1,2,3,1,2,3,1,2,3 | Sort-Object | Get-Unique
+1
+2
+3
+```
+
+##### Compare Object
+
+#### Activity 6: The Pipeline Activity
+
+. Display the start time of the earliest and latest running processes
 
 ```
+PS C:\windows\system32> Get-Process | Where-Object processname -ne "Idle" | Sort-Object starttime | Select-Object -First 1 -Last 1 | Format-Table ProcessName, StartTime
+
+ProcessName   StartTime           
+-----------   ---------           
+Registry      8/10/2022 2:29:51 AM
+RuntimeBroker 8/10/2022 8:55:17 AM
+
+
+# or
+
+Get-Process | Where-Object{$_.StartTime} | `
+Measure-Object -Property StartTime -Minimum -Maximum | `
+Select-Object -Property name,Minimum,Maximum
+```
+. Identify a cmdlet that returns the current date and time then using this cmdlet and Select-object, display only the current day of the week
+```
+Get-Date | select-object Dayofweek
+```
+. Identify a cmdlet that displays a list of installed hotfixes.
+
+
+`Get-Hotfix`  
+  
+
+. Extend the expression to sort the list by install date, and display only the install date and hotfix ID.
+PS C:\windows\system32> Get-HotFix | Sort-Object -Property InstalledOn | Select-Object hotfixid, installedon
+```
+hotfixid  InstalledOn          
+--------  -----------          
+KB4537759 5/11/2020 12:00:00 AM
+KB4557968 5/11/2020 12:00:00 AM
+KB4560366 6/25/2020 12:00:00 AM
+KB4561600 6/25/2020 12:00:00 AM
+KB5014671 7/25/2022 12:00:00 AM
+KB5003791 7/26/2022 12:00:00 AM
+KB5015730 8/4/2022 12:00:00 AM 
+KB5012170 8/10/2022 12:00:00 AM
+KB5016616 8/10/2022 12:00:00 AM
+KB5015895 8/10/2022 12:00:00 AM
+```
+. Extend the expression further, but this time sort by description, include description, hotfix ID, and install Date.
+```
+PS C:\windows\system32> Get-HotFix | Sort-Object -Property description | Select-Object description, hotfixid, installedon
+
+description     hotfixid  InstalledOn          
+-----------     --------  -----------          
+Security Update KB4537759 5/11/2020 12:00:00 AM
+Security Update KB4557968 5/11/2020 12:00:00 AM
+Security Update KB4560366 6/25/2020 12:00:00 AM
+Security Update KB4561600 6/25/2020 12:00:00 AM
+Security Update KB5012170 8/10/2022 12:00:00 AM
+Security Update KB5016616 8/10/2022 12:00:00 AM
+Update          KB5015730 8/4/2022 12:00:00 AM 
+Update          KB5003791 7/26/2022 12:00:00 AM
+Update          KB5014671 7/25/2022 12:00:00 AM
+Update          KB5015895 8/10/2022 12:00:00 AM
+```
+
+##### Creating Objects
+```
+##Create new object using New-Object
+$mycar = New-Object Object
+
+#Adding properties using Add-Member
+Add-Member -MemberType NoteProperty -Name Color -Value "Blue-Gray" -InputObject $mycar
+
+#Adding using shortened parameters
+Add-Member -MemberType NoteProperty -Name Make -Value "Ford" -InputObject $mycar
+
+#Adding using positional parmeters
+Add-Member -InputObject $mycar NoteProperty Model "F-Teen Thousand"
+
+#Adding through a pipeline
+$mycar | Add-Member NoteProperty Cab "Over-Sized Truck"
+Add-Member -MemberType ScriptMethod -Name Drive -Value {"I like Turtles"} -InputObject $mycar
+Add-Member -MemberType ScriptMethod -Name Cook -Value {"Mmmmmm, Bacon!"} -InputObject $mycar
+Add-Member -MemberType ScriptMethod -Name Drive -Value {"Are you sure?"} -InputObject $mycar
+Add-Member -MemberType ScriptMethod -Name Script -Value {"Yayyy coding!"} -InputObject $mycar
+```
+
+#### ACTIVITY 3: Custom Object
+
+. Create a custom object that contains information about the host system using the following:
+
+* Win32_ComputerSystem
+* Win32_BIOS
+* Win32_OperatingSystem
+* Win32_LogicalDisk
+
+. Use the cmdlet *_Get-WmiObject_* to obtain the needed information
+
+[TIP]
+====
+Store the objects results into variables to be used in the custom object
+====
+
+[IMPORTANT]
+====
+The custom object will only contain properties not methods
+====
+
+[big black]*The final output of this exercise should look like the following:*
+
+
+.Endstate
+[source,powershell]
+----
+ComputerName    : DESKTOP-5KJDVS2
+OperatingSystem : Microsoft Windows 10 Pro
+Version         : 10.0.17134
+Manufacturer    : Dell Inc.
+Disks           : {\\DESKTOP-                          5KJDVS2\root\cimv2:Win32_LogicalDisk.DeviceID="C:",
+                  \\DESKTOP-5KJDVS2\root\cimv2:Win32_LogicalDisk.DeviceID="D:"}
+----
+
