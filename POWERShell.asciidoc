@@ -3,7 +3,8 @@
 -Force
 -ErrorAction  <Continue> <Ignore> <Inquire> <SilentlyContinue> <Stop> <Suspend>
 ```
-## man
+
+#### man
 ```
 man update-help
 get-help update-help
@@ -71,6 +72,7 @@ REMARKS
     For technical information, type: "get-help Update-Help -full".
     For online help, type: "get-help Update-Help -online"
 ```
+
 #### Function Parameters 
 ```
 $input Enumerates all input passed to a function
@@ -128,6 +130,7 @@ Function        Get-NetFirewallSecurityFilter                      2.0.0.0    Ne
 Function        Get-NetFirewallServiceFilter                       2.0.0.0    NetSecurity                                                                  
 Function        Get-NetFirewallSetting                             2.0.0.0    NetSecurity               
 ```
+
 #### Activity 1: Find Cmdlets
 ```
 #Q1 Ensure that you have the latest copy of help by updating your help system.
@@ -180,6 +183,7 @@ Cmdlet          Set-Variable
 > read-host
 
 ```
+
 #### Alias
 ```
 # Note: Alias is only good for the current PS sessionex
@@ -190,6 +194,7 @@ set-alias dora explorer.exe
 delete alias
 del alias:dora
 ```
+
 #### Activity 2
 ```
 # Q1 Display a list of running processes.
@@ -278,6 +283,7 @@ var1                           65535
 del variable:var1
 
 ```
+
 ###### Typecasting
 ```
 PS C:\windows\system32> $int = "sumthing"
@@ -360,6 +366,7 @@ Write-Host $var1 - $var2 = $sub
 # "var1" * "var2" = "prod"
 Write-Host $var1 * $var2 = $prod
 ```
+
 #### Arrays
 ```
 # Empty array
@@ -385,6 +392,7 @@ False
 $number_arr.count
 3
 ```
+
 ###### Polymorphic Arrays
 ```
 $poly_arr = (Get-ComputerInfo) , "help me, im trapped" , 6472
@@ -394,6 +402,7 @@ $poly_arr.count
 $poly_arr[1]
 > help me, im trapped
 ```
+
 ###### Sequential numbers
 ```
 $seq_nums= 4..50
@@ -401,6 +410,7 @@ $seq_nums[-1]
 50
 $seq_nums[1,48,20,4]
 ```
+
 ###### Jagged Arrays
 ```
 # PS Interp
@@ -415,6 +425,7 @@ Human View
 $nested[2] = 1,2,3
 $nested[3][1] = 2
 ```
+
 #### Activity 4
 Reverse Arrays
 
@@ -456,7 +467,9 @@ $rever_array=@()
 $rever = $array[($array.length-1)..0]
 $rever
 ```
+
 #### Hash Tables
+
 ###### Manual Hash Tables Creation
 ```
 PS C:\windows\system32> $hashy=@{key="vale" ; key2="value2" }
@@ -468,6 +481,7 @@ Name                           Value
 key                            vale                                                                                                                                                     
 key2                           value2  
 ```
+
 ###### Adding a Key-Value pair 
 ```
 $another= @{}
@@ -511,11 +525,8 @@ value2
 `$employee1 = [ordered]@{}`  
 
 #### ACTIVITY 5: Arrays & Hash Tables
-
 :doctype: book
 :toc: auto
-
-= ACTIVITY: Arrays & Hash Tables
 
 Create two empty hash tables with the following names:
 
