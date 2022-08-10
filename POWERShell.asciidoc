@@ -1048,15 +1048,21 @@ Add-Member -MemberType ScriptMethod -Name Drive -Value {"Are you sure?"} -InputO
 Add-Member -MemberType ScriptMethod -Name Script -Value {"Yayyy coding!"} -InputObject $mycar
 ```
 
-#### ACTIVITY 3: Custom Object
+#### ACTIVITY 7: Custom Object
 
 . Create a custom object that contains information about the host system using the following:
+```
+Get-Member -InputObject Get-WmiObject
 
-* Win32_ComputerSystem
+Get-WmiObject Win32_operatingsystem | select *
+```
+
+* Win32_ComputerSystem 
 * Win32_BIOS
-* Win32_OperatingSystem
-* Win32_LogicalDisk
-
+* Win32_OperatingSystem      
+`Get-WmiObject Win32_ComputerSystem`  
+* Win32_LogicalDisk      
+`Get-WmiObject Win32_logicaldisk`  
 . Use the cmdlet *_Get-WmiObject_* to obtain the needed information
 
 [TIP]
@@ -1083,3 +1089,84 @@ Disks           : {\\DESKTOP-                          5KJDVS2\root\cimv2:Win32_
                   \\DESKTOP-5KJDVS2\root\cimv2:Win32_LogicalDisk.DeviceID="D:"}
 ----
 
+```
+##Create new object using New-Object
+$mycomputer = New-Object Object
+
+$name = Get-WmiObject -Class Win32_Bios | Select-Object -ExpandProperty name 
+$OS = Get-WmiObject Win32_operatingsystem | Select-Object -ExpandProperty caption 
+$ver = Get-WmiObject Win32_operatingsystem | Select-Object -ExpandProperty version 
+$man = Get-WmiObject Win32_operatingsystem | Select-Object -ExpandProperty  Manufacturer 
+$disk = Get-WmiObject Win32_logicaldisk | Select-Object -ExpandProperty __path 
+
+#Adding properties using Add-Member
+Add-Member -MemberType NoteProperty -Name ComputerName -Value $name -InputObject $mycomputer
+Add-Member -MemberType NoteProperty -Name OperatingSystem -Value $OS -InputObject $mycomputer
+Add-Member -MemberType NoteProperty -Name Version -Value $ver -InputObject $mycomputer
+Add-Member -MemberType NoteProperty -Name Manufaturer -Value $man -InputObject $mycomputer
+Add-Member -MemberType NoteProperty -Name Disks -Value $disk -InputObject $mycomputer
+
+PS C:\windows\system32> $mycomputer
+
+ComputerName    : Default System BIOS
+OperatingSystem : Microsoft Windows 10 Pro
+Version         : 10.0.19044
+Manufaturer     : Microsoft Corporation
+Disks           : \\WIN-OPS\root\cimv2:Win32_LogicalDisk.DeviceID="C:"
+
+```
+
+#### Conditionals
+```
+# Equals 
+2 -eq 2
+2 -eq 3
+1,2,3 -eq 2
+"abc" -eq "abc"
+"abc" -eq "abc", "def"
+"abc", "def" -eq "abc"
+
+# Not Equals
+"abc" -ne "def"
+"abc" -ne "abc"
+"abc" -ne "abc", "def"
+"abc", "def" -ne "abc"
+
+# Greater Than
+8 -gt 6
+7,8,9 -lt 9
+
+# Greater than of equal to
+6 -ge 6
+5,6,7 -le 6
+
+# like
+"Inky" -like "*"
+"Blinky" -like "Bl?nky"
+"Pinky" -like "[L-Q]inky"
+"Clyde" -like "[ABC]lyde"
+
+# notlike
+"Inky" -notlike "*"
+"Blinky" -notlike "Bli?nky"
+"Pinky" -notlike "[A-F]inky"
+"Clyde" -notlike "[DEF]lyde"
+
+# match
+$text = "Your account name is ACE4495"
+$pattern = '([A-F]{4})(\d){4}'
+$text -match $pattern
+
+# contains 
+$ghosts = 'Inky','Blinky','Pinky','Clyde'
+$ghosts = -contains 'pinky'
+
+PS C:\windows\system32> (($num -gt 1) -and ($num -lt 10))
+True
+
+PS C:\windows\system32> (($num -gt 1) -or ($num -lt 10))
+True
+
+PS C:\windows\system32> (($num -gt 1) -xor ($num -lt 10))
+False
+```
