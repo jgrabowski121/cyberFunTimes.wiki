@@ -579,6 +579,26 @@ Add a new key called "Status" that holds the values:
 ====
 Make sure you use both dot notation and square brackets to manipulate your hash tables.
 ====
+```
+$employee1=@{}
+$employee2=@{}
+
+$employee1["First"] = "Mary"
+$employee1["Last"] = "Hopper"
+$employee1.add("ID","001")
+$employee1.add("Job","Software Developer")
+
+
+$employee2["First"] = "John"
+$employee2["Last"] = "Williams"
+$employee2.add("ID","002")
+$employee2.add("Job","Web Developer")
+
+$employee3["First"] = "Alex"
+$employee3["Last"] = "Moran"
+$employee3.add("ID","003")
+$employee3.add("Job","Software Developer")
+```
 
 
 #### Piping
@@ -692,4 +712,219 @@ GetType          Method                type GetType()
 GetTypeCode      Method                System.TypeCode GetTypeCode(), System.TypeCode IConvertible.GetTypeCode()                                                                        
 IndexOf          Method                int IndexOf(char value), int IndexOf(char value, int startIndex), int IndexOf(string value), int IndexOf(string value, int startIndex), int In...
 IndexOfAny       Method                int IndexOfAny(char[] anyOf), int IndexOfAny(char[] anyOf, int startIndex), int 
+```
+```
+PS C:\windows\system32> Get-Service | Format-Table Name, Status
+
+Name                                       Status
+----                                       ------
+AarSvc_239ebe                             Stopped
+AJRouter                                  Stopped
+ALG                                       Stopped
+AppIDSvc                                  Stopped
+Appinfo                                   Running
+AppMgmt                                   Stopped
+AppReadiness                              Stopped
+AppVClient                                Stopped
+AppXSvc                                   Stopped
+AssignedAccessManagerSvc                  Stopped
+AudioEndpointBuilder                      Running
+Audiosrv                                  Running
+autotimesvc                               Stopped
+AxInstSV                                  Stopped
+BcastDVRUserService_239ebe                Stopped
+BDESVC                                    Stopped
+
+```
+```
+Get-ChildItem | Sort-Object -Property Extension | Format-Table -GroupBy Extension
+
+
+    Directory: C:\windows\system32
+
+
+Mode                 LastWriteTime         Length Name                                                                                                                                  
+----                 -------------         ------ ----                                                                                                                                  
+d-----         12/7/2019   4:50 AM                0409                                                                                                                                  
+d-----         12/7/2019   4:50 AM                slmgr                                                                                                                                 
+d-----         8/10/2022   9:56 AM                SleepStudy                                                                                                                            
+d-----         7/26/2022  12:10 AM                sl-SI                                                                                                                                 
+d-----         7/26/2022  12:10 AM                sk-SK                                                                                                                                 
+d-----         12/7/2019   4:14 AM                si-lk                                                                                                                                 
+d-----         7/26/2022  12:10 AM                ShellExperiences                                                                                                                      
+d-----         12/7/2019   4:14 AM                Sgrm                                                                                                                                  
+d-----         7/26/2022  12:10 AM                setup                                                                                                                                 
+d-----          8/9/2022   9:07 PM                SecureBootUpdates                                                                                                                                                                                                                                                    
+                                                                                                                            
+    Directory: C:\windows\system32
+
+
+Mode                 LastWriteTime         Length Name                                                                                                                                  
+----                 -------------         ------ ----                                                                                                                                  
+-a----         12/7/2019   4:08 AM          34600 msadp32.acm                                                                                                                           
+-a----         12/7/2019   4:53 AM         184320 l3codecp.acm                                                                                                                          
+-a----         12/7/2019   4:08 AM          37440 imaadp32.acm                                                                                                                          
+-a----         12/7/2019   4:53 AM          93184 l3codeca.acm                                                                                                                          
+-a----         12/7/2019   4:08 AM          42904 msgsm32.acm                                                                                                                           
+-a----         12/7/2019   4:08 AM          25824 msg711.acm                                                                                                                            
+```
+
+#### Objects
+```
+# Print the Start Type of bfe
+PS C:\windows\system32> (Get-Service bfe).StartType
+Automatic
+```
+```
+# Note: Get-Member will allow you to see what properties you can sort on
+
+PS C:\windows\system32> Get-Service | Sort-Object -Property status
+
+Status   Name               DisplayName                           
+------   ----               -----------                           
+Stopped  AarSvc_239ebe      Agent Activation Runtime_239ebe       
+Stopped  RetailDemo         Retail Demo Service                   
+Stopped  RpcLocator         Remote Procedure Call (RPC) Locator   
+Stopped  SCardSvr           Smart Card                            
+Stopped  ScDeviceEnum       Smart Card Device Enumeration Service 
+Stopped  SCPolicySvc        Smart Card Removal Policy             
+Stopped  SDRSVC             Windows Backup                        
+Stopped  seclogon           Secondary Logon                       
+Stopped  SEMgrSvc           Payments and NFC/SE Manager           
+Stopped  Sense              Windows Defender Advanced Threat Pr...
+Stopped  SensorDataService  Sensor Data Service                   
+Stopped  RemoteRegistry     Remote Registry                       
+Stopped  SensorService      Sensor Service                        
+Stopped  SharedAccess       Internet Connection Sharing (ICS)     
+Stopped  SharedRealitySvc   Spatial Data Service                  
+```
+
+
+#### Activity 6: The Pipeline Activity
+
+. Display the start time of the earliest and latest running processes
+
+. Identify a cmdlet that returns the current date and time then using this cmdlet and Select-object, display only the current day of the week
+
+. Identify a cmdlet that displays a list of installed hotfixes.
+
+. Extend the expression to sort the list by install date, and display only the install date and hotfix ID.
+
+. Extend the expression further, but this time sort by description, include description, hotfix ID, and install Date.
+
+#### Sorting ASCII
+```
+
+PS C:\windows\system32> 1,7,10,8 | Sort-Object
+1
+7
+8
+10
+
+PS C:\windows\system32> '1','7','10','8' | Sort-Object
+1
+10
+7
+8
+
+PS C:\windows\system32> '1','7','10','8' | Sort-Object -Property { [Int]$_ }
+1
+7
+8
+10
+
+PS C:\windows\system32> 1..10 | Sort-Object -property { Get-Random }
+9
+2
+3
+7
+10
+5
+8
+4
+1
+
+```
+#### Filtering results
+```
+PS C:\windows\system32> Get-Service | Where-Object {$_.status -eq "Running"}
+
+Status   Name               DisplayName                           
+------   ----               -----------                           
+Running  Appinfo            Application Information               
+Running  AudioEndpointBu... Windows Audio Endpoint Builder        
+Running  Audiosrv           Windows Audio                         
+Running  BFE                Base Filtering Engine                 
+Running  BrokerInfrastru... Background Tasks Infrastructure Ser...
+Running  cbdhsvc_239ebe     Clipboard User Service_239ebe         
+Running  CDPSvc             Connected Devices Platform Service    
+Running  CDPUserSvc_239ebe  Connected Devices Platform User Ser...
+Running  CertPropSvc        Certificate Propagation               
+Running  CoreMessagingRe... CoreMessaging                         
+Running  CryptSvc           Cryptographic Services                
+Running  DcomLaunch         DCOM Server Process Launcher          
+Running  DeviceAssociati... Device Association Service            
+Running  Dhcp               DHCP Client                           
+Running  DiagTrack          Connected User Experiences and Tele...
+Running  DispBrokerDeskt... Display Policy Service                
+Running  Dnscache           DNS Client                            
+Running  DoSvc              Delivery Optimization                 
+Running  DPS                Diagnostic Policy Service             
+Running  DusmSvc            Data Usage                       
+```
+```
+PS C:\windows\system32> Get-process | Where-Object {$_.Name -notlike 'powershell*'} | Sort-Object id -Descending
+
+Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName                                                                                                                   
+-------  ------    -----      -----     ------     --  -- -----------                                                                                                                   
+    136      10     2004       9384       0.06   8144   2 UserOOBEBroker                                                                                                                
+    761      55    25932      89328       4.77   7796   2 OneDrive                                                                                                                      
+    150      10     1628       7800       0.38   7668   2 tvnserver                                                                                                                     
+    386      15     3884      18424       0.36   7608   0 SecurityHealthService                                                                                                         
+    162       9     1712       9368       0.03   7572   2 SecurityHealthSystray                                                                                                         
+    213      12     2376      13184       0.45   7064   2 RuntimeBroker                                                                                                                 
+    274      14     3212      15832       0.23   6932   2 RuntimeBroker                                                                                                                 
+    425      21     7544      28512       2.48   6632   2 RuntimeBroker                                                                                                                 
+   1117      88    93404     161908       5.89   6428   2 SearchApp                                                                                                                     
+    283      17     6072      26012       2.89   6308   2 RuntimeBroker                                                                                                                 
+    570      26     9984      44320       0.30   5976   2 ShellExperienceHost                                                                                                           
+   1848      71    32020     179332      12.56   5548   2 explorer                                                                                                                      
+    246      14     2860      12236       0.09   5356   2 svchost                                                                                                                       
+    612      29    20556      65460       1.09   5296   2 StartMenuExperienceHost            
+```
+```
+PS C:\windows\system32> Get-Process | Select-Object -First 10
+
+Handles  NPM(K)    PM(K)      WS(K)     CPU(s)     Id  SI ProcessName                                                                                                                   
+-------  ------    -----      -----     ------     --  -- -----------                                                                                                                   
+    527      19     1736       5240       2.09    464   0 csrss                                                                                                                         
+    168      10     1620       4864       2.02    540   1 csrss                                                                                                                         
+    331      14     1780       5708       9.78   4376   2 csrss                                                                                                                         
+    381      15     3624      15292       1.61   5264   2 ctfmon                                                                                                                        
+    353      17     3396      12336       0.11   3904   0 dasHost                                                                                                                       
+    686      24    18400      39708       0.56    768   1 dwm                                                                                                                           
+    776      32    17968      86420       8.50   4876   2 dwm                                                                                                                           
+   1855      71    32096     179352      12.72   5548   2 explorer                                                                                                                      
+     36       5     1436       3588       0.63    852   0 fontdrvhost                                                                                                                   
+     36       5     1276       3424       0.56    860   1 fontdrvhost   
+```
+#### Removing the table header
+```
+#Normal output
+PS C:\windows\system32> Get-Process svchost | Select-Object handles
+
+Handles
+-------
+    332
+    115
+    797
+    166
+
+# Removing header
+PS C:\windows\system32> Get-Process svchost | Select-Object -ExpandProperty handles
+333
+115
+799
+166
+
 ```
