@@ -545,9 +545,12 @@ Using the following table of key-value pairs, apply each key-value to the empty 
 ^|John ^|Williams ^|002 ^|Web Developer
 |====
 
-IMPORTANT
 
+[IMPORTANT]
+====
 The keys on the first row of the table while the values are on the first column of the table
+====
+
 
 Now add a new key called *Username* which holds a contraction of the employee's first initial then last name then ID. (i.e. mhopper001).
 
@@ -571,4 +574,122 @@ Add a new key called "Status" that holds the values:
 ^|Management ^|Intermediate ^|Entry Level
 |====
 
+
+[IMPORTANT]
+====
 Make sure you use both dot notation and square brackets to manipulate your hash tables.
+====
+
+
+##### Piping
+```
+PS C:\windows\system32> get-service | format-table
+
+Status   Name               DisplayName                           
+------   ----               -----------                           
+Stopped  AarSvc_239ebe      Agent Activation Runtime_239ebe       
+Stopped  AJRouter           AllJoyn Router Service                
+Stopped  ALG                Application Layer Gateway Service     
+Stopped  AppIDSvc           Application Identity                  
+Running  Appinfo            Application Information               
+Stopped  AppMgmt            Application Management                
+Stopped  AppReadiness       App Readiness                         
+Stopped  AppVClient         Microsoft App-V Client                
+Running  AppXSvc            AppX Deployment Service (AppXSVC)     
+Stopped  AssignedAccessM... AssignedAccessManager Service         
+Running  AudioEndpointBu... Windows Audio Endpoint Builder        
+Running  Audiosrv           Windows Audio                         
+Stopped  autotimesvc        Cellular Time                         
+Stopped  AxInstSV           ActiveX Installer (AxInstSV)          
+Stopped  BcastDVRUserSer... GameDVR and Broadcast User Service_...
+Stopped  BDESVC             BitLocker Drive Encryption Service    
+Running  BFE                Base Filtering Engine                 
+Stopped  BITS               Background Intelligent Transfer Ser...
+Stopped  BluetoothUserSe... Bluetooth User Support Service_239ebe 
+Running  BrokerInfrastru... Background Tasks Infrastructure Ser...
+Stopped  BTAGService        Bluetooth Audio Gateway Service       
+Stopped  BthAvctpSvc        AVCTP service                         
+Stopped  bthserv            Bluetooth Support Service             
+Stopped  camsvc             Capability Access Manager Service     
+Stopped  CaptureService_... CaptureService_239ebe                 
+Running  cbdhsvc_239ebe     Clipboard User Service_239ebe         
+Running  CDPSvc             Connected Devices Platform Service    
+Running  CDPUserSvc_239ebe  Connected Devices Platform User Ser...
+```
+```
+PS C:\windows\system32> 
+PS C:\windows\system32> get-service | format-list
+
+
+Name                : AarSvc_239ebe
+DisplayName         : Agent Activation Runtime_239ebe
+Status              : Stopped
+DependentServices   : {}
+ServicesDependedOn  : {}
+CanPauseAndContinue : False
+CanShutdown         : False
+CanStop             : False
+ServiceType         : 224
+
+Name                : AJRouter
+DisplayName         : AllJoyn Router Service
+Status              : Stopped
+DependentServices   : {}
+ServicesDependedOn  : {}
+CanPauseAndContinue : False
+CanShutdown         : False
+CanStop             : False
+ServiceType         : Win32ShareProcess
+
+Name                : ALG
+DisplayName         : Application Layer Gateway Service
+Status              : Stopped
+DependentServices   : {}
+ServicesDependedOn  : {}
+CanPauseAndContinue : False
+CanShutdown         : False
+CanStop             : False
+ServiceType         : Win32OwnProcess
+```
+###### Show Members of an Object
+
+```
+PS C:\windows\system32> get-service | Get-Member
+
+
+   TypeName: System.ServiceProcess.ServiceController
+
+Name                      MemberType    Definition                                                                                                                                      
+----                      ----------    ----------                                                                                                                                      
+Name                      AliasProperty Name = ServiceName                                                                                                                              
+RequiredServices          AliasProperty RequiredServices = ServicesDependedOn                                                                                                           
+Disposed                  Event         System.EventHandler Disposed(System.Object, System.EventArgs)                                                                                   
+Close                     Method        void Close()                                                                                                                                    
+Continue                  Method        void Continue()                                                                                                                                 
+CreateObjRef              Method        System.Runtime.Remoting.ObjRef CreateObjRef(type requestedType)                                                                                 
+Dispose                   Method        void Dispose(), void IDisposable.Dispose()                                                                                                      
+Equals                    Method        bool Equals(System.Object obj)                                                                                                                  
+ExecuteCommand            Method        void ExecuteCommand(int command)                                                                                                                
+GetHashCode               Method        int GetHashCode()                                            
+```
+```
+PS C:\windows\system32> get-member -InputObject Get-Service
+
+
+   TypeName: System.String
+
+Name             MemberType            Definition                                                                                                                                       
+----             ----------            ----------                                                                                                                                       
+Clone            Method                System.Object Clone(), System.Object ICloneable.Clone()                                                                                          
+CompareTo        Method                int CompareTo(System.Object value), int CompareTo(string strB), int IComparable.CompareTo(System.Object obj), int IComparable[string].CompareT...
+Contains         Method                bool Contains(string value)                                                                                                                      
+CopyTo           Method                void CopyTo(int sourceIndex, char[] destination, int destinationIndex, int count)                                                                
+EndsWith         Method                bool EndsWith(string value), bool EndsWith(string value, System.StringComparison comparisonType), bool EndsWith(string value, bool ignoreCase,...
+Equals           Method                bool Equals(System.Object obj), bool Equals(string value), bool Equals(string value, System.StringComparison comparisonType), bool IEquatable[...
+GetEnumerator    Method                System.CharEnumerator GetEnumerator(), System.Collections.IEnumerator IEnumerable.GetEnumerator(), System.Collections.Generic.IEnumerator[char...
+GetHashCode      Method                int GetHashCode()                                                                                                                                
+GetType          Method                type GetType()                                                                                                                                   
+GetTypeCode      Method                System.TypeCode GetTypeCode(), System.TypeCode IConvertible.GetTypeCode()                                                                        
+IndexOf          Method                int IndexOf(char value), int IndexOf(char value, int startIndex), int IndexOf(string value), int IndexOf(string value, int startIndex), int In...
+IndexOfAny       Method                int IndexOfAny(char[] anyOf), int IndexOfAny(char[] anyOf, int startIndex), int 
+```
