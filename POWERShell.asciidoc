@@ -559,5 +559,3 @@ Add a new key called "Status" that holds the values:
 |====
 
 Make sure you use both dot notation and square brackets to manipulate your hash tables.
-
-
