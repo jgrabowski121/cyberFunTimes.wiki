@@ -468,6 +468,8 @@ $rever = $array[($array.length-1)..0]
 $rever
 ```
 
+### Day 2 Notes
+
 #### Hash Tables
 
 ###### Manual Hash Tables Creation
