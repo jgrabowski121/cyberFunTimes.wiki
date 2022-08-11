@@ -1170,3 +1170,538 @@ True
 PS C:\windows\system32> (($num -gt 1) -xor ($num -lt 10))
 False
 ```
+
+##### Where-Object 
+```
+# display only the service with the status of 'running'
+Get-Service | Where-Object{$_.Status -eq 'running'}
+
+# Show txt files with sizes greater than 100
+Get-ChildItem *.txt | Where-Object{$_.Length -gt 100}
+
+# Display all proc whose company name begins with micro
+Get-Process | Where-Object {$_.Company -like 'micro*'} | Format-Table Name, Description, Company
+```
+#### IF satement
+```
+$x = 2
+
+if ($x -eq 2) {
+    Write-Host "Bob"
+}
+elseif ($x -eq 4) {
+    Write-Host "Sue"    
+}
+else {
+    "Who am i?"
+}
+```
+#### Switch Statement
+```$x = 2
+
+if ($x -eq 2) {
+    Write-Host "Bob"
+}
+elseif ($x -eq 4) {
+    Write-Host "Sue"    
+}
+else {
+    "Who am i?"
+}
+```
+
+### Activity 8: Comparison and Condition
+
+. Find and extract the model number from the provided lines of text. If there isn't a model number then display to the user that a model number wasn't found
+. Check both lines for model numbers and report individually the line and model number if found.
+
+.[big black]*Use the following variables for your script*
+----
+$line1 = "Do you have model number: MT5437 for john.doe@sharklasers.com?"
+$line2 = "What model number for john.doe@sharklasers.com?"
+----
+
+.Exercise Criteria
+[IMPORTANT]
+====
+. Must use at least *_ONE_* comparison operator
+. Must use at least *_ONE_* *_If Condition_* OR *_Switch Statement_*
+====
+
+.Reminder of options available
+[NOTE]
+====
+Switch Statement +
+If/IfElse/Else Condition +
+match, contains, in, -eq, -le, etc... +
+Comparison combinations
+====
+```
+### THIS DOES NOT WORK!
+
+$line1 = "Do you have model number: MT5437 for john.doe@sharklasers.com?"
+$line2 = "What model number for john.doe@sharklasers.com?"
+
+
+$patern = '[A-Za-z]{2}\d{2,5}'
+ 
+Switch($pattern){
+    { $line1 -match $_} {
+        $line1 -match $pattern | Out-Null
+        $model = $Matches[0]
+        "The model number is $model"}
+        
+    { $line2 -match $_} {
+        $line2 -match $pattern | Out-Null 
+        $model = $Matches[0]
+        "The model number is $model"}
+    default {"Model # not found"}
+}
+```
+
+### Loops
+
+#### For loop
+```
+for (initializatino; condition; increment)
+{
+    code block to be executed
+}
+```
+
+#### While
+```
+$num = 4
+while($num -lt 3) { $num; $num++ }
+$num
+> 4
+```
+
+#### Do While
+```
+$num = 4
+while($num -lt 3) { $num; $num++ }
+$num
+> 4
+  5
+
+```
+
+#### Do Until
+```
+$num = 4
+do{
+    $num
+    $num++
+}until($num -gt 3)
+$num
+> 4
+  5
+```
+
+#### Read/ Write
+```
+get-content # outputs an array
+set-content -path <> -value <>
+sdd-content -path <> -value <>
+(Get-Content .\example.txt)[0]
+```
+
+
+### ACTIVITY 9: Looping & Iteration
+
+* Part 1
+** Use an array to iterate and open the following
+*** Notepad
+*** MS Edge
+*** MSpaint
+** Query the processes
+** Kill the processes from PowerShell
+
+* Part 2
+** Use an array to iterate and open the following
+*** Notepad
+*** MS Edge
+*** MSpaint
+** Query the processes
+** Save the ProcessIDs to a text file called *_procs.txt_*
+** Iterate through the ProcessIDs in the text file and kill them
+
+* Part 3
+** Use an array to iterate and open the following
+*** Notepad
+*** MS Edge
+*** MSpaint
+** Query the processes and display only the following information in order by process ID
+*** Process ID
+*** Process Name
+*** The time the process started
+*** The amount of time the process has spent on the processor
+*** The amount of memory assigned to the process
+
+```
+$apps= 'Notepad', 'MSEdge', 'MSpaint'
+
+#Part 1
+for ($i = 0; $i -lt 3; $i++){
+    start $apps[$i]
+}
+
+for ($i = 0; $i -lt 3; $i++){
+    Get-Process | Where-Object {$_.Name -like $apps[$i]}
+}
+
+for ($i = 0; $i -lt 3; $i++){
+    Get-Process | Where-Object {$_.Name -like $apps[$i]}
+}
+
+for ($i = 0; $i -lt 3; $i++){
+    Stop-Process -Name $apps[$i]
+}
+
+#Part 2
+for ($i = 0; $i -lt 3; $i++){
+    start $apps[$i]
+
+}
+
+for ($i = 0; $i -lt 3; $i++){
+    Get-Process | Where-Object {$_.Name -like $apps[$i]} | Format-List -Property id,name,starttime
+}
+
+for ($i = 0; $i -lt 3; $i++){
+    Get-Process | Where-Object {$_.Name -like $apps[$i]} | Select-Object -ExpandProperty id | add-content -path 'C:\Documents and Settings\student\documents\procs.txt'
+}
+
+
+$contents = Get-Content -path 'C:\Documents and Settings\student\documents\procs.txt'
+ foreach ($i in $contents){
+    Stop-Process -id $i
+ }
+
+ # Part 3
+ for ($i = 0; $i -lt 3; $i++){
+    start $apps[$i]
+
+}
+
+for ($i = 0; $i -lt 3; $i++){
+   Get-Process | Where-Object {$_.Name -like $apps[$i]} | `
+   Format-List -Property id,name,starttime,userprocessortime,virtualmemorysize
+}
+
+
+
+
+#-----------------------------------------------------------------------------------------------------
+
+
+# Part 2
+# Store elements in array
+$procs = "notepad","msedge","mspaint"
+
+#iterate array to start processes
+$procs | ForEach-Object { Start-Process $_}
+
+$file = "$pwd\procs.txt"
+
+foreach($proc in $procs) {
+    Get-Process | Where-Object{$_.Name -like $proc}
+    ForEach-Object{Add-Content $file $_.ID}
+
+}
+
+# Iterate through Ids in procs.txt to kill processes
+Get-Content .\procs.txt | ForEach-Object{Stop-Process -id $_}
+
+# Part 3
+
+# Store elements in array
+$procs = "notepad","msedge","mspaint"
+
+#iterate array to start processes
+$procs | ForEach-Object { Start-Process $_}
+
+foreach($proc in $procs){
+    Get-Process | Where-Object{$_.Name -like $proc} | `
+    Format-Table -Property id,name, starttime,totalprocessortime,virtualmemorysize,workingset64
+}
+
+```
+
+### Functions
+
+#### Declaration
+`function <funtion name> { <function code goes here> }`  
+
+##### Hello World!
+`function Hello-World { 'Hello World!!!' }`  
+
+##### Calling funtion
+```
+Hello-World
+>Hello World!!!
+```
+
+##### Display all funtions
+Get-Childitem function:*
+
+##### Display a specific funtino
+Get-Content funtion:Hello-World!
+
+##### Parameters declaration
+`function <function name> ($<parameter name>) { <funtion code goes here> }`  
+
+##### Passing Parameter
+```
+function basic-param ($value) {
+    if ($value) {
+        Write-host "The parameter is $value" -Foregroundcolor Green -NoNewLine
+    }
+    else {
+        Write-Host "There is no parameter being passed" -ForgroundColor Red
+    }
+}
+
+PS C:\windows\system32> basic-param 42
+The parameter is 42
+PS C:\windows\system32> basic-param -value 42
+The parameter is 42
+PS C:\windows\system32> basic-param
+There is no parameter being passed
+```
+
+##### Multiple Parmameters
+`function <function name> ($<parameter1>,$<parameter2>) { <funtion code goes here> }`  
+```
+function Many-Params ($value1,$value2) {
+    if ($value1 -gt $value2) {
+        Write-Host "$value1" -ForegroundColor Green -NoNewLine
+        Write-Host " is bigger than " -NoNewLine
+        Write-host "$value2" -ForegroundColor Red -NoNewLine
+    }
+    elseif ($value2 -gt $value1) {
+    # TODO............
+    }
+} 
+```
+ACTIVITY 1: Create Functions
+
+* Write a function that returns the Ordinal date of the current date.
+
+.Example
+----
+PS> Get-OrdinalDate
+2020-36
+----
+
+* Create a function that takes a number(n) as an argument and returns the square(n^2) of the number.
+
+.Example
+----
+PS> Get-SquareNum 10
+100
+----
+
+* Create a function that takes three (3) arguments and returns the product of the arguments.
+
+.Example
+----
+PS> Get-Product 5 5 5
+125
+----
+
+ACTIVITY 1: Create Functions
+
+* Write a function that returns the Ordinal date of the current date.
+
+.Example
+----
+PS> Get-OrdinalDate
+2020-36
+----
+
+* Create a function that takes a number(n) as an argument and returns the square(n^2) of the number.
+
+.Example
+----
+PS> Get-SquareNum 10
+100
+----
+
+* Create a function that takes three (3) arguments and returns the product of the arguments.
+
+.Example
+----
+PS> Get-Product 5 5 5
+125
+----
+
+ACTIVITY 1: Create Functions
+
+* Write a function that returns the Ordinal date of the current date.
+
+.Example
+----
+PS> Get-OrdinalDate
+2020-36
+----
+
+* Create a function that takes a number(n) as an argument and returns the square(n^2) of the number.
+
+.Example
+----
+PS> Get-SquareNum 10
+100
+----
+
+* Create a function that takes three (3) arguments and returns the product of the arguments.
+
+.Example
+----
+PS> Get-Product 5 5 5
+125
+----
+
+
+### ACTIVITY 1: Create Functions
+
+* Write a function that returns the Ordinal date of the current date.
+
+.Example
+----
+PS> Get-OrdinalDate
+2020-36
+----
+
+* Create a function that takes a number(n) as an argument and returns the square(n^2) of the number.
+
+.Example
+----
+PS> Get-SquareNum 10
+100
+----
+
+* Create a function that takes three (3) arguments and returns the product of the arguments.
+
+.Example
+----
+PS> Get-Product 5 5 5
+125
+----
+```
+function Get-OrdinalDate{
+    $year = date | Select-Object -expandproperty year
+    $dayofyear = date | Select-Object -expandproperty dayofyear
+    return "$year-$dayofyear"
+}
+
+#or
+function Get-OrdinalDate{
+    $year = (get-date).year
+    $dayofyear = (get-date).dayofyear
+    return "$year-$dayofyear"
+}
+
+
+function Get-SquareNum([int]$var){
+    return $var * $var
+}
+
+function Get-Product([int]$a, [int]$b, [int]$c){
+    return $a * $b * $c
+}
+
+
+PS C:\windows\system32> Get-OrdinalDate
+2022-223
+
+PS C:\windows\system32> Get-SquareNum 5
+25
+
+PS C:\windows\system32> Get-Product 2 3 4
+24
+```
+
+##### Default Parameters
+
+###### Delcaration
+```
+function <function name> {
+    param(
+        $Parameter1='<Default value>',$Parameter2='Default Value>'
+    )
+    <function code>
+}
+```
+
+###### Example
+```
+function Default-Params {
+    param(
+        $Parameter1='90',$Parameter2='65535'
+    ) 
+    "The Parameters passed are $Parameter1 and $Parameter2"
+}
+```
+
+##### Switch Parameters
+
+###### Syntax
+```
+function <function name> {
+    param(
+        [switch]
+        $SwitchParam
+    )
+    <functino code>
+}
+#Note: A Switch Parameter operates based off Boolean Logic
+```
+
+###### Example
+```
+function Nitendo-Switch {
+    param(
+        [Switch]
+        $SwitchPro
+    )
+    if ($SwitchPo) {
+         
+    }
+}
+```
+
+##### Manditory Parameter
+```
+function <function name> {
+    param(
+        [Parameter(Manditory=$true)]
+        $param
+    )
+    <function code goes here>
+}
+```
+```
+function Mando-Params {
+    param(
+        [Parameter(Mandatory=$true)]
+        $param
+    )
+    while ([string]::IsNullOfWhiteSpace($param)) {
+        $param = read-host -Prompt "Enter a string"
+    }
+    "The argument `"$param`" was mandatory for the parameter"
+}
+```
+
+###### Help Message
+```
+function <functino name> {
+    param(
+        [Parameter(Mandatory=$true,helpmessage="Type in a number")]
+        [int]$param
+    )
+    "The argument `"$param`" was mandatory for the parameter"
+}
+```
