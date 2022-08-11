@@ -482,7 +482,7 @@ Name                           Value
 ----                           -----                                                                                                                                                    
 key                            vale                                                                                                                                                     
 key2                           value2  
-```
+```;
 
 ###### Adding a Key-Value pair 
 ```
@@ -1697,11 +1697,236 @@ function Mando-Params {
 
 ###### Help Message
 ```
-function <functino name> {
+function <function name> {
     param(
         [Parameter(Mandatory=$true,helpmessage="Type in a number")]
         [int]$param
     )
     "The argument `"$param`" was mandatory for the parameter"
+}
+```
+
+###### Positional Parameters
+```
+function Positional-Params {
+    param(
+        [Parameter(Mandatory=$true,Position=0)]
+        [int]
+        $number,
+        [Parameter(Mandatory=$true,Position=1)]
+        [string]
+        $string,
+        [Parameter(Mandatory=$true,Position=2)]
+        [string]
+        $anotherString
+        )
+        Write-Output "$number is the first positional paramter"
+        Write-Output "$string is the second positional paramter"
+        Write-Output "$anotherString is the third positional paramter"
+}
+```
+
+###### Parameter Sets
+```
+function cmdlet-function{
+    [CmdletBinding(DefaultParameterSetName='Tacos')]
+        param(
+            [Parameter(ParameterSetName="Tacos",Mandatory=$true)]
+            $flavor,
+            [Parameter(ParameterSetName="Tacos",Mandatory=$true)]
+            $cheese,
+            [Parameter(ParameterSetName="Tacos",Mandatory=$true)]
+            $spice,
+            [Parameter(ParameterSetName="Burritos",Mandatory=$true)]
+            $beans,
+            [Parameter(ParameterSetName="Burritos",Mandatory=$true)]
+            $rice
+            )
+            $ParmaterSetName = $PSCmdlet.ParameterSetName
+            "The $ParameterSetName Paramter was utilized"
+}
+```
+
+###### Function Blocks
+```
+function Function-Blocks {
+[CmdletBinding()]
+    param()
+
+    Begin {
+        <#
+        -Used to provide optional one-time preprocessing for the funtion
+        -Does whatever is in here prior to anything else in the function
+        #>    
+    }
+    Process {
+        <#
+        -Provides record-by-record processing for the funtino
+        -Executes code as many times as necessary based off how many objects
+         are sent to the funtino
+        ---Can use '$_' to grab undividual values passed to the function
+        #>
+    }
+    End {
+        <#
+        -This block is used to provide optional one-time post-processing for the function
+        -Executes this code at the end of the function prior to exiting the function
+        #>
+    }
+}
+
+```
+
+### Activity 11: Function Parameters
+
+* Create a function that takes two(2) integer values, ```$a``` and ```$b```, that are the lengths of two(2) legs of a right triangle and returns the length of the hypotenuse.
+
+[IMPORTANT]
+====
+Use the Pythagorean Theorem (a^2^ + b^2^ = c^2^) to find the value of the hypotenuse.
+====
+
+* Create a function that takes two(2) values, ```$a``` and ```$b```, as two(2) angles in degrees of a triangle. Return the value of the missing angle.
+
+[IMPORTANT]
+====
+All angles of a triangle add up to be 180 degrees
+====
+
+* Create a function that takes the following as mandatory parameters:
+** First Name
+** Last Name
+** Age
+** Weight in pounds(lbs)
+
+and returns the information in a hash table using the keys: first, last, age, and weight with the ```weight``` value converted to kilograms(kg) rounded to the nearest whole number
+
+[IMPORTANT]
+====
+One(1) Kilogram(Kg) = 2.2 pounds(lbs)
+====
+```
+
+function triangle([int]$a, [int]$b) {
+    $csqr = ($a * $a) + ($b * $b)
+    return [math]::Sqrt($csqr) 
+}
+
+function degree([int]$a, [int]$b) {
+    return 180 - ($a + $b)
+}
+
+function person {
+    param(
+        [Parameter(Mandatory=$true)]
+        [string]
+        $fname,
+        [Parameter(Mandatory=$true)]
+        [string]
+        $lname,
+        [Parameter(Mandatory=$true)]
+        [int]
+        $age,
+        [Parameter(Mandatory=$true)]
+        [int]
+        $weight
+    )
+    return $hashy=@{'First Name'= $fname ; 'Last Name' = $lname ; 'Age' = $age ; 'Weight' = [int]($weight/2.2) }
+} 
+```
+
+ ### Activity 12 Advanced Functions
+
+* Create an advanced function using Begin, Process, and End, that takes two(2) arguments. The first argument being an array of at least ten(10) integers and the second argument being a single integer. Search the array argument for every occurrence of the single integer argument then return the sum of all elements in the array excluding every occurrence of the single integer argument.
+
+.Example
+[source,powershell]
+----
+PS> get-multisum @(1,2,3,4,5,6,7,8,9,10) 5
+50
+----
+
+* Create an advanced function using Begin, Process, End, that prompts the user to enter the names of three(3) U.S. States then returns the names of the states in the order of longest name to shortest name and the amount of characters in each name.
+
+.Example
+[source,powershell]
+----
+PS> Get-LongestName
+Georgia: 7
+Idaho: 5
+Utah: 4
+----
+```
+function SumSh**t {
+[CmdletBinding()]
+    param(
+    [Parameter(Mandatory=$true)]
+    [int[]]
+    $inputArr,
+    [Parameter(Mandatory=$true)]
+    [int]
+    $int    
+    )
+
+    Begin {
+        <#
+        -Used to provide optional one-time preprocessing for the funtion
+        -Does whatever is in here prior to anything else in the function
+        #>    
+        $newArr = @()
+    }
+    Process {
+        foreach ($i in $inputArr)
+        {
+            if($i -eq $int){
+                continue
+            }
+            else{
+                $newArr+= $i
+            }
+        }
+        $sum = 0
+        $newArr | ForEach {$sum += $_}
+    }
+    End {
+        return $sum
+    }
+}
+```
+```
+function Order {
+[CmdletBinding()]
+    param(
+    [Parameter(Mandatory=$false)]
+    [string[]]
+    $input 
+    )
+    
+
+
+    Begin {
+        <#
+        -Used to provide optional one-time preprocessing for the funtion
+        -Does whatever is in here prior to anything else in the function
+        #>    
+        while ([string]::IsNullOrEmpty($input)) {
+            $input = Read-Host -Prompt "Enter a list of States"
+        }
+        $inputArr = $input.Split(" ")
+
+        
+        $hashy = [ordered]@{}
+    }
+    Process {
+        $inputArr | Sort-Object
+        foreach ($i in $inputArr)
+        {
+            $hashy[$i, $i.length]
+        }
+    }
+    End {
+        
+        $hashy
+    }
 }
 ```
