@@ -1998,6 +1998,10 @@ function extURL{
     } 
     $hashy
     Write-Host "Total # urls found: $count"
+
+
+# or 
+    $arry | sort | group | Format-Table -Property Count, Name
   }
 ```
 
