@@ -482,7 +482,7 @@ Name                           Value
 ----                           -----                                                                                                                                                    
 key                            vale                                                                                                                                                     
 key2                           value2  
-```;
+```
 
 ###### Adding a Key-Value pair 
 ```
@@ -1945,5 +1945,59 @@ $arr -join("=")
 
 PS C:\Users\student\desktop> "I really love the weather in California" -replace 'California', 'Alaska'
 I really love the weather in Alaska
+```
+
+### Activity 13: Regex
+
+* Create a function that extracts your current IP, Subnet and Gateway and outputs them in the following format:
+
+.Example
+[source,powershell]
+----
+PS> Get-netinfo
+IP: 192.168.0.1
+Subnet: 255.255.255.0
+Gateway: 192.168.1.1
+----
+
+* Create a function that extracts all the URLs found in the file "dns.txt" and outputs URLs, the amount of times the URL is found in the file and the total amount of URLs found.
+
+[IMPORTANT]
+====
+An example URL "www.exampleurl.com"
+====
+```
+function Get-netinfo{
+       $ipconf = ipconfig
+       $ipv4 = $($ipconf -match 'IPv4' -split(": "))[1]
+       $subn = $($ipconf -match 'Subnet' -split(": "))[1]
+       $defultGangsta = $($ipconf -match 'Default' -split(": "))[1]
+
+Write-Host "IP: $ipv4"
+Write-Host "Subnet: $subn"
+Write-Host "Gateway: $defultGangsta"
+}
+
+function extURL{
+
+    $result = Get-Content -path C:\Users\student\Desktop\dmx.txt |
+    Select-String -Pattern 'www\.\w+\.com' -AllMatches | Select-String www.*.com
+
+    $arry = $result.Matches.Value
+    $hashy = @{}
+    $count = 0
+    ForEach ($i in $arry){
+  
+        if ($hashy.ContainsKey($i)){
+            $hashy[$i] = [int]$hashy[$i]+1
+        }
+        else {
+            $hashy[$i] = 1
+        }
+        $count += 1
+    } 
+    $hashy
+    Write-Host "Total # urls found: $count"
+  }
 ```
 
