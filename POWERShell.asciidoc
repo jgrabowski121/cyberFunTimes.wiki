@@ -1930,3 +1930,20 @@ function Order {
     }
 }
 ```
+
+##### Regex and Split
+
+```
+PS C:\Users\student\desktop> ("C:\Windows\system32\system management\distribution\client" -split('\\'))[-1]
+client
+```
+```
+$arr = @('PCS','We_Graduated_COSC', 'Happiness')
+$arr -join("=")
+
+>PCS=We_Graduated_COSC=Happiness
+
+PS C:\Users\student\desktop> "I really love the weather in California" -replace 'California', 'Alaska'
+I really love the weather in Alaska
+```
+
