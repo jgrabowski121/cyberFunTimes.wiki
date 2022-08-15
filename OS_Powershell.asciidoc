@@ -11,6 +11,7 @@ These are temporary sessions for a single command
 Invoke-command -ComputerName workstation3,server4,webserver5 c:\Windows\findevil.ps1
 ```
 This is a persistent session
+
 `New-PSSession -ComputerName`
 
 
