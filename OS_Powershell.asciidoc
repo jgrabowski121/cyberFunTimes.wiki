@@ -1,0 +1,16 @@
+### Windows RDP
+get-item WSMAN:\localhost\client
+
+#### Creating a session
+These are temporary sessions for a single command   
+
+`Invoke-command -ComputerName pwnd_host { restart-computer -force } -AsJob`
+
+```
+#This will execute the script on all three computers and print the results to our screen
+Invoke-command -ComputerName workstation3,server4,webserver5 c:\Windows\findevil.ps1
+```
+This is a persistent session
+`New-PSSession -ComputerName`
+
+
