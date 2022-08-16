@@ -1,3 +1,7 @@
+### Links
+https://os.cybbh.io/public/os/latest/index.html
+http://10.50.22.25:8000/
+
 ### Windows RDP
 get-item WSMAN:\localhost\client
 
