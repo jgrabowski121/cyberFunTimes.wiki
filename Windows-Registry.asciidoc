@@ -1,6 +1,9 @@
 * Think of the Windows Registry as a file system/ hard drive
 ** Edit with `regedit`
  
+* A registry hive is a group of keys and their associated values that are 
+loaded when the system is started or a specific user logs in  
+
 * HKEY_CURRENT_USER: Current configuration loaded in the registry 
 * BCD: Boot congigurations drive
 * HARDWARE: Drivers
@@ -15,3 +18,38 @@
 ** S-1-5-20 <- NetworkSercvice account -- used to run network services
 ** S-1-5-21-domain-500 <- builtin local administrator account
 
+- User settings are stored in the file system in NTUSER.DAT files
+
+* System settings are stored in `C:\Windows\System32\config`
+
+Windows Registry Manipulation 
+
+* Regedit 
+** Right-click a KEY type and select new -> key
+
+** Adding a value
+- Binary
+- String
+- DWORD -> HEX or Decimal value (32 Bits)
+
+* CLI
+** Cmd
+- reg.exe
+*** use for import and export (you cannot 'tab out' or use wildcards)
+
+** Powershell [Recomended]
+----
+get-item HKLM:\*\ -> To view the item iteself
+get-childitem HKLM:\ -> to view the subkeys
+
+Set-ItemProperty -Path HKLM:\Software\Microsoft\windows\CurrentVersion\Run\
+----
+Mount HKU as a drive
+----
+PS C:\windows\system32> New-PSDrive -Name HKU -PSProvider Registry -Root HKEY_USERS
+
+Name           Used (GB)     Free (GB) Provider      Root                                                                                                 CurrentLocation
+----           ---------     --------- --------      ----                                                                                                 ---------------
+HKU                                    Registry      HKEY_USERS                                                                                                          
+
+----
