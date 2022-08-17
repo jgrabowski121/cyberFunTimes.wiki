@@ -173,4 +173,5 @@ source ./bashrc
 Check which shells are on the box
 `cat /etc/shells`   
 
-  
+##### Count lines in files in a directory
+`find . -maxdepth 1 -type f -exec wc -l {} \;`   
