@@ -53,3 +53,10 @@ Name           Used (GB)     Free (GB) Provider      Root                       
 HKU                                    Registry      HKEY_USERS                                                                                                          
 
 ----
+
+Search for a hidden data stream in a file from pwd
+----
+Get-ChildItem $pwd -recurse | ForEach-Object { Get-Item $_.FullName -Stream * } | where { $_.Stream -ne ':$DATA' } | Get-content
+----
+
+
