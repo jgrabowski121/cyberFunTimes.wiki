@@ -45,7 +45,11 @@ arp
 ip neigh
 ip
 ```
-
+* Firewalls
+```
+sudo !!
+nft list tables
+```
 
 ### Day 1 Notes:
 
