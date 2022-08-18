@@ -84,3 +84,9 @@ bootmenupolicy          Standard
 ```
 bcdedit /set <field> <value>
 ```
+msconfig 
+
+-> Boot -> Select options
+
+-> Services -> Check "Hide all Microsoft Services"
+
