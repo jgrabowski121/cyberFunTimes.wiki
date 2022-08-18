@@ -39,10 +39,48 @@ BCD (Kernel 6+) -> Bootloader (Windload.exe/Winresume.exe)
                 -> Bootloader (Winload.efi/Winresume.efi) 
                                                -> NTOSKRNL
 ```
+Check what mode Windows was loaded in 
+```
+PS C:\windows\System32> bcdedit | findstr /i winload
+path                    \windows\system32\winload.exe
 
+PS C:\windows\System32> bcdedit | findstr /i winresume
 
+```
+#### Bcdedit
+```
+Windows Boot Manager
+--------------------
+identifier              {bootmgr}
+device                  partition=C:
+description             Windows Boot Manager
+locale                  en-US
+inherit                 {globalsettings}
+default                 {current}
+resumeobject            {2bd08882-0f8f-11e9-94b6-0002c9550dce}
+displayorder            {current}
+toolsdisplayorder       {memdiag}
+timeout                 30
 
+Windows Boot Loader
+-------------------
+identifier              {current}                       <----- This is the most important one
+device                  partition=C:
+path                    \windows\system32\winload.exe   <----- Which bootloader was used
+description             Windows 10
+locale                  en-US
+inherit                 {bootloadersettings}
+recoverysequence        {91061b50-0fa8-11e9-aa6e-00155d49334a}
+displaymessageoverride  Recovery
+recoveryenabled         Yes
+allowedinmemorysettings 0x15000075
+osdevice                partition=C:
+systemroot              \windows
+resumeobject            {2bd08882-0f8f-11e9-94b6-0002c9550dce}
+nx                      OptIn
+bootmenupolicy          Standard
 
-
-
-
+```
+```
+bcdedit /set <field> <value>
+```
