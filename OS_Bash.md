@@ -175,3 +175,6 @@ Check which shells are on the box
 
 ##### Count lines in files in a directory
 `find . -maxdepth 1 -type f -exec wc -l {} \;`   
+
+##### Find the diff of two files
+grep -Fwof file1 file2
