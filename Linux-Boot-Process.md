@@ -116,6 +116,39 @@ student@lin-ops:~$ xxd MBRcopy
 ```
 >This command makes a byte for byte copy
 
+#### GRUB
+__Grand Unified Bootloader__
+* Configuration file `/boot/grub/grub.cfg`   
+* GRUB menu allows your to pick which OS you want to load   
+  * Can use this to get into single user mode on older systems
+
+`cat /boot/grub/grub.cfg`
+>View the Grub files configuration
+
+#### Kernel 
+* Manages the interactions between the OS and the hardware 
+
+* Supports Modules
+`lsmod` 
+>lists Kernel Mmodules
+
+```
+student@lin-ops:~$ lsmod
+Module                  Size  Used by
+tcp_diag               16384  0
+inet_diag              24576  1 tcp_diag
+binfmt_misc            20480  1
+kvm_amd                86016  0
+kvm                   610304  1 kvm_amd
+irqbypass              16384  1 kvm
+joydev                 24576  0
+input_leds             16384  0
+mac_hid                16384  0
+serio_raw              16384  0
+qemu_fw_cfg            16384  0
+
+```
+
 
 
 
