@@ -336,6 +336,11 @@ AllowIsolate=yes
 * Customizes the system
 * .bashrc for user
 
+Locate First Partition
+```
+dd if=<infile> of=<outfile> bs=1 count=16 skip=446
+```
+
 
 
 
