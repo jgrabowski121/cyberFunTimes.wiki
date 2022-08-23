@@ -164,5 +164,81 @@ Set the max processes a user can run to x
 
   * User cron jobs
     * Use `crontab` command to create user cron jobs
+      * -e # edit my jobs
+      * -l # list my jobs
+      * sudo crontab -l -u <username> #list jobs for another user 
+      * sudo crontab -e -u <username> #edit jobs for another user
+    * Located in: `var/spool/cron/crontabs/<user>`
+  
+>Run with the permissions of the owner of the crontab file
 
+#### Proc dir
+```
+student@lin-ops:~$ la /proc
+1      1067   12901  1587   1824   201    22   38   47   acpi         kallsyms      schedstat
+10     10677  12985  16     1826   20715  230  385  48   buddyinfo    kcore         scsi
+100    1078   12986  1618   1827   20783  24   39   49   bus          key-users     self
+102    1079   12999  1656   1828   20807  25   4    52   cgroups      keys          slabinfo
+103    1081   13     16667  1829   20951  26   40   53   cmdline      kmsg          softirqs
+10332  1082   13000  16677  1830   20986  27   41   54   consoles     kpagecgroup   stat
+10334  1083   13006  16686  1831   20998  28   42   6    cpuinfo      kpagecount    swaps
+10335  1093   1359   17046  1832   21     30   43   688  crypto       kpageflags    sys
+104    11     1365   1721   1839   21000  300  432  698  devices      loadavg       sysrq-trigger
+10425  1100   137    1734   1844   21008  31   44   7    diskstats    locks         sysvipc
+10426  111    1370   1739   1851   21051  32   441  8    dma          mdstat        thread-self
+```
+#### Check what files a process utilizes
+```student@lin-ops:~$ sudo lsof -p 10332
+COMMAND   PID USER   FD   TYPE             DEVICE SIZE/OFF   NODE NAME
+sshd    10332 root  cwd    DIR                8,1     4096      2 /
+sshd    10332 root  rtd    DIR                8,1     4096      2 /
+sshd    10332 root  txt    REG                8,1   790952  22055 /usr/sbin/sshd
+sshd    10332 root  mem    REG                8,1    14464   9270 /lib/x86_64-linux-gnu/security/pam_env.so
+sshd    10332 root  mem    REG                8,1    22872   9280 /lib/x86_64-linux-gnu/security/pam_limits.so
+sshd    10332 root  mem    REG                8,1    10312   9284 /lib/x86_64-linux-gnu/security/pam_mail.so
+                        
+                                                                                                     ...
+# Don't look at those above this (cwd, rtd, txt, mem)                                                                             
+...
+sshd    10332 root    0r   CHR                1,3      0t0      6 /dev/null
+sshd    10332 root    1u   CHR                1,3      0t0      6 /dev/null
+sshd    10332 root    2u   CHR                1,3      0t0      6 /dev/null
+sshd    10332 root    3u  IPv4             757151      0t0    TCP lin-ops:ssh->192.168.241.193:60346 (ESTABLISHED)
+sshd    10332 root    4u  unix 0xffff9a9634e6ac00      0t0 756129 type=DGRAM
+sshd    10332 root    5u   CHR                5,2      0t0     87 /dev/ptmx
+sshd    10332 root    6u  unix 0xffff9a962f35d400      0t0 756198 type=STREAM
+sshd    10332 root    7w  FIFO               0,24      0t0    645 /run/systemd/sessions/653.ref
+student@lin-ops:~$ 
+```
+#### View services on systemd
+```
+  student@lin-ops:~$ systemctl --type service
+  UNIT                                 LOAD   ACTIVE SUB     DESCRIPTION                               
+  accounts-daemon.service              loaded active running Accounts Service                          
+  apparmor.service                     loaded active exited  AppArmor initialization                   
+  apport.service                       loaded active exited  LSB: automatic crash report generation    
+  atd.service                          loaded active running Deferred execution scheduler              
+  auditd.service                       loaded active running Security Auditing Service                 
+  blk-availability.service             loaded active exited  Availability of block devices             
+  cloud-config.service                 loaded active exited  Apply the settings specified in cloud-confi
+  cloud-final.service                  loaded active exited  Execute cloud user/final scripts          
+  cloud-init-local.service             loaded active exited  Initial cloud-init job (pre-networking)   
+  cloud-init.service                   loaded active exited  Initial cloud-init job (metadata service cr
+ ```
 
+##### Look for timers
+```
+student@lin-ops:~$ systemctl --type timer
+UNIT                         LOAD   ACTIVE SUB     DESCRIPTION                           
+anacron.timer                loaded active waiting Trigger anacron every hour            
+fstrim.timer                 loaded active waiting Discard unused blocks once a week     
+motd-news.timer              loaded active waiting Message of the Day                    
+systemd-tmpfiles-clean.timer loaded active waiting Daily Cleanup of Temporary Directories
+
+LOAD   = Reflects whether the unit definition was properly loaded.
+ACTIVE = The high-level unit activation state, i.e. generalization of SUB.
+SUB    = The low-level unit activation state, values depend on unit type.
+
+4 loaded units listed. Pass --all to see loaded but inactive units, too.
+To show all installed unit files use 'systemctl list-unit-files'.
+```
