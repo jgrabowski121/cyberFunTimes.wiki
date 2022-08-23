@@ -134,6 +134,9 @@ When a process calls exec(program), the kernel starts program, replacing the cur
 * Completed process that is waiting on parent to ack or term
 * Cant be terminated with kill
 * Will have a 'Z' in the field
+* Locate using htop in tree view
+
+
 
 Set the max processes a user can run to x  
 (prevent a fork bomb)  
@@ -243,3 +246,13 @@ SUB    = The low-level unit activation state, values depend on unit type.
 4 loaded units listed. Pass --all to see loaded but inactive units, too.
 To show all installed unit files use 'systemctl list-unit-files'.
 ```
+#### Persistence on Reboot 
+`cat /etc/inittab`
+
+
+    1  1678 root       20   0  4028  1056   988 S  0.0  0.1  0:02.49 /sauron    
+ 1678  4897 root       20   0  4028   640   580 S  0.0  0.0  0:00.00 /usr/local/bin/thenine
+ 4897  4898 root       20   0  4160    68     0 S  0.0  0.0  0:00.00 ________Nazgul________
+ 4898  4899 root       20   0     0     0     0 Z  0.0  0.0  0:00.00 thenine
+
+
