@@ -81,11 +81,65 @@ ft -wrap
 #View all Win32 services
 Get-Ciminstance Win32_service | Select Name, Processid, Pathname | more
 
-
- 
 ```
 
+#### Scheduled Tasks
+
+```
+#View all properties of the first scheduled task
+Get-ScheduledTask | Select * | select -First 1
 
 
+schtasks.exe /query /tn <task_name> /v /fo list
+```
+
+* Task Scheduler
+* Autoruns
+  * Reg Keys used for autorun  
+```
+HKLM\Software\Microsoft\Windows\CurrentVerstion\Run  <--- Local Machine
+HKLM\Software\Microsoft\Windows\CurrentVerstion\RunOnce
+HKLM\System\CurrentControlSet\Services
+
+HKCU\Software\Microsoft\Windows\CurrentVerstion\Run   <--- Current User
+HKCU\Software\Microsoft\Windows\CurrentVerstion\RunOnce
 
 
+HKU\<sid>\Software\Microsoft\Windows\CurrentVerstion\Run <--- Specific User
+HKU\<sid>\Software\Microsoft\Windows\CurrentVerstion\RunOnce
+
+#Adjust the order in which services are loaded
+HKEY_LOCAL_MACHINE\System\CurrentControlSet\Control\ServiceGroupOrder
+HKEY_LOCAL_MACHINE\CurrentControlSet\Control\GroupOrderList
+
+```
+```
+netstat -anop
+Get-NetTCPConnection
+```
+#### Sysinternals
+* ProcessExplorer
+  * this is colour coder 
+  * Procmon.exe
+* Autorun  
+  * Scans the registry to look for entries for persistence
+
+* _The registry will not say "File not found"_
+
+* Process explorer
+* tcpview64.exe
+
+Check permissions of a file
+
+```
+Find effective permissions (sysinternals)  
+
+UAC: User account control
+ * GUI Only
+* Registry Key
+
+
+Registry Key for UAC:
+```
+"HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"
+```
