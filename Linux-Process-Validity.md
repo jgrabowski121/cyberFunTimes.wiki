@@ -188,7 +188,8 @@ student@lin-ops:~$ la /proc
 10426  111    1370   1739   1851   21051  32   441  8    dma          mdstat        thread-self
 ```
 #### Check what files a process utilizes
-```student@lin-ops:~$ sudo lsof -p 10332
+```
+student@lin-ops:~$ sudo lsof -p 10332
 COMMAND   PID USER   FD   TYPE             DEVICE SIZE/OFF   NODE NAME
 sshd    10332 root  cwd    DIR                8,1     4096      2 /
 sshd    10332 root  rtd    DIR                8,1     4096      2 /
