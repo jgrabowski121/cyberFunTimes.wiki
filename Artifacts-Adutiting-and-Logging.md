@@ -124,9 +124,9 @@ Mode                LastWriteTime         Length Name
  The 6 chars following the ${I,R} will match
  i,e {$I123456 $R123456}
 
+View contents of all files in the recycling bin
 ```
-Get-ChildItem 'C:\$recycle.Bin' -Force -Recurse | ForEach-Object { if (($_.Extension) -like ".txt") {if ($_.Name -like "`$R*") {Write-Host $_.Name -NoNewline ; Write-Host " --> " -ForegroundColor Green -NoNewline
->> ; Get-Content $_.FullName } } }
+Get-ChildItem 'C:\$recycle.Bin' -Force -Recurse | ForEach-Object { if (($_.Extension) -like ".txt") {if ($_.Name -like "`$R*") {Write-Host $_.Name -NoNewline ; Write-Host " --> " -ForegroundColor Green -NoNewline ; Get-Content $_.FullName } } }
 ```
 
 
