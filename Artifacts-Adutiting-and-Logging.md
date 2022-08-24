@@ -213,7 +213,8 @@ PS C:\windows\System32> gci -Recurse C:\Users\*\AppData\Roaming\Microsoft\Window
 FullName                                                                                                                  CreationTime
 --------                                                                                                                  ------------
 C:\Users\student\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations                                           2/23/2022 9:59:31 PM
-C:\Users\student\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations\5f7b5f1e01b83767.automaticDestinations-ms 2/23/2022 9:59:55 PM
+C:\Users\student\AppData\Roaming\Microsoft\Windows\Recent\Automatgci 'C:\$RECYCLE.BIN' -Recurse -Force
+icDestinations\5f7b5f1e01b83767.automaticDestinations-ms 2/23/2022 9:59:55 PM
 C:\Users\student\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations\9b9cdc69c1c24e2b.automaticDestinations-ms 8/22/2022 7:33:26 PM
 C:\Users\student\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations\9d1f905ce5044aee.automaticDestinations-ms 8/22/2022 8:05:35 PM
 C:\Users\student\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations\f01b4d95cf55d32a.automaticDestinations-ms 2/23/2022 9:59:31 PM
@@ -363,3 +364,9 @@ Search logs with multiple criteria
   * Administrative Templates → Windows Components → Windows PowerShell  
 * Turn on script block logging via the Registry
   * reg.exe add HKLM\SOFTWARE\Wow6432Node\Policies\Microsoft\Windows\PowerShell\ScriptBlockLogging\ /v EnableScriptBlockLogging /t REG_DWORD /d 1 /f  
+
+Find Last access time of a file
+`$(Get-item <abs_path>).LastAccessTime`
+
+
+
