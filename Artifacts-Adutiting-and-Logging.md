@@ -184,9 +184,9 @@ gci -Recurse C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent -ErrorAction Co
 
 # Access  Time
 
-PS C:\windows\System32> gci -Recurse C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent -ErrorAction Continue | select FullName, LastAccessTime
+PS C:\> gci -Recurse C:\Users\*\AppData\Roaming\Microsoft\Windows\Recent -ErrorAction Continue | select LastAccessTime, creationtime, fullname | ft -wrap  
 
-FullName                                                                                                                  LastAccessTime
+                                                                                                              LastAccessTime
 --------                                                                                                                  --------------
 C:\Users\student\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations                                           8/24/2022 1:48:21 PM
 C:\Users\student\AppData\Roaming\Microsoft\Windows\Recent\AutomaticDestinations\5f7b5f1e01b83767.automaticDestinations-ms 8/24/2022 1:48:21 PM
