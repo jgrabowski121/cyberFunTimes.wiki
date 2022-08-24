@@ -256,3 +256,7 @@ To show all installed unit files use 'systemctl list-unit-files'.
  4898  4899 root       20   0     0     0     0 Z  0.0  0.0  0:00.00 thenine
 
 
+
+ 8216 root       20   0 21776  3468  3204 S  0.0  0.1  0:00.00 ├─ /bin/bash -c netcat -lp 3389 < /tmp/NMAP_all_hosts.txt
+ 8227 root       20   0 13600  1120  1016 S  0.0  0.0  0:00.00 │  └─ netcat -lp 3389
+
