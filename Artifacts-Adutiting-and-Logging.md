@@ -124,6 +124,11 @@ Mode                LastWriteTime         Length Name
  The 6 chars following the ${I,R} will match
  i,e {$I123456 $R123456}
 
+```
+Get-ChildItem 'C:\$recycle.Bin' -Force -Recurse | ForEach-Object { if (($_.Extension) -like ".txt") {if ($_.Name -like "`$R*") {Write-Host $_.Name -NoNewline ; Write-Host " --> " -ForegroundColor Green -NoNewline
+>> ; Get-Content $_.FullName } } }
+```
+
 
 ##### Prefetch: Check First
 * Created by the windows operating system when an application is run from a specific location for the first time
