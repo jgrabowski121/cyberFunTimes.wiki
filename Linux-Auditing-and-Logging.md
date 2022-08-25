@@ -194,5 +194,6 @@ rotate 4# create new (empty) log files after rotating old ones       create
 * `> /var/log/messages` - Wipes Logs  
 * `last -f /var/log{wtmp,btmp}` - Needed to view data files  
 
-
+# Get a child and its parent
+xpath -e '//@<child>/ancestor::host/address/@<parent> | //@<child>'  <filepath>
 
