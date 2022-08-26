@@ -195,11 +195,12 @@ Offset(V)  Local Address             Remote Address            Pid
 
 # conscan: Includes recently closed connections
 
-PS C:\Users\andy.dwyer\Desktop\Memory Analysis> .\volatility_2.6_win64_standalone.exe -f .\cridex.vmem --profile=WinXPSP2x86 connections
+PS C:\Users\andy.dwyer\Desktop\Memory Analysis> .\volatility_2.6_win64_standalone.exe -f .\0zapftis.vmem --profile=WinXPSP2x86 connscan
 Volatility Foundation Volatility Framework 2.6
-Offset(V)  Local Address             Remote Address            Pid
+Offset(P)  Local Address             Remote Address            Pid
 ---------- ------------------------- ------------------------- ---
-0x81e87620 172.16.112.128:1038       41.168.5.140:8080         1484
+0x01a25a50 0.0.0.0:1026              172.16.98.1:6666          1956
+
 ```
 Looking for processes 
 * pslist
