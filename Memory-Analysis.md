@@ -158,7 +158,7 @@ SHA256          5B136147911B041F0126CE82DFD24C4E2C79553B65D3240ECEA2DCAB4452DCB5
 
 # Check in virus total
 ```
-# memdump
+memdump
 ```
 PS C:\Users\andy.dwyer\Desktop\Memory Analysis> .\volatility_2.6_win64_standalone.exe -f .\cridex.vmem --profile=WinXPSP2x86 memdump -p 1640 -D .
 Volatility Foundation Volatility Framework 2.6
