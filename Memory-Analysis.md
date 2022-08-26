@@ -57,6 +57,7 @@ Order of Volatility
 # Syntax plugOne;plugtwo
 imageinfo <--- to get profile
 
+
 PS C:\Users\andy.dwyer\Desktop\Memory Analysis> .\volatility_2.6_win64_standalone.exe -f .\cridex.vmem imageinfo
 Volatility Foundation Volatility Framework 2.6
 INFO    : volatility.debug    : Determining profile based on KDBG search...
@@ -73,6 +74,7 @@ INFO    : volatility.debug    : Determining profile based on KDBG search...
            Image date and time : 2012-07-22 02:45:08 UTC+0000
      Image local date and time : 2012-07-21 22:45:08 -0400
 ```
+plist
 ```
 PS C:\Users\andy.dwyer\Desktop\Memory Analysis> .\volatility_2.6_win64_standalone.exe -f .\cridex.vmem --profile=WinXPSP2x86 pslist
 Volatility Foundation Volatility Framework 2.6
@@ -96,6 +98,7 @@ Offset(V)  Name                    PID   PPID   Thds     Hnds   Sess  Wow64 Star
 0x821fcda0 wuauclt.exe            1136   1004      8      173      0      0 2012-07-22 02:43:46 UTC+0000
 0x8205bda0 wuauclt.exe            1588   1004      5      132      0      0 2012-07-22 02:44:01 UTC+0000
 ```
+pstree
 ```
 PS C:\Users\andy.dwyer\Desktop\Memory Analysis> .\volatility_2.6_win64_standalone.exe -f .\cridex.vmem --profile=WinXPSP2x86 pstree
 Volatility Foundation Volatility Framework 2.6
@@ -121,3 +124,102 @@ Name                                                  Pid   PPid   Thds   Hnds T
 
 ```
 Note: __Explorer should not be a parent of anything___
+
+procdump
+```
+PS C:\Users\andy.dwyer\Desktop\Memory Analysis> .\volatility_2.6_win64_standalone.exe -f .\cridex.vmem --profile=WinXPSP2x86 procdump -p 1640 -D .
+Volatility Foundation Volatility Framework 2.6
+Process(V) ImageBase  Name                 Result
+---------- ---------- -------------------- ------
+0x81e7bda0 0x00400000 reader_sl.exe        OK: executable.1640.exe
+PS C:\Users\andy.dwyer\Desktop\Memory Analysis>
+PS C:\Users\andy.dwyer\Desktop\Memory Analysis> gci   <---- note it is in the directory now
+
+
+    Directory: C:\Users\andy.dwyer\Desktop\Memory Analysis
+
+
+Mode                LastWriteTime         Length Name
+----                -------------         ------ ----
+d-----         3/1/2022   3:38 PM                volatility_2.6_win64_standalone
+-a----       10/10/2011  12:42 PM      268435456 0zapftis.vmem
+-a----         8/1/2012  11:23 PM      536870912 cridex.vmem
+-a----        8/26/2022   1:36 PM          29184 executable.1640.exe
+-a----       12/27/2016  10:02 AM       15794079 volatility_2.6_win64_standalone.exe
+```
+Get the Hash
+
+```
+PS C:\Users\andy.dwyer\Desktop\Memory Analysis> Get-FileHash .\executable.1640.exe
+
+Algorithm       Hash                                                                   Path
+---------       ----                                                                   ----
+SHA256          5B136147911B041F0126CE82DFD24C4E2C79553B65D3240ECEA2DCAB4452DCB5       C:\Users\andy.dwyer\Desktop\Memory Analysis\executable.1640.exe
+
+# Check in virus total
+```
+# memdump
+```
+PS C:\Users\andy.dwyer\Desktop\Memory Analysis> .\volatility_2.6_win64_standalone.exe -f .\cridex.vmem --profile=WinXPSP2x86 memdump -p 1640 -D .
+Volatility Foundation Volatility Framework 2.6
+************************************************************************
+Writing reader_sl.exe [  1640] to 1640.dmp
+```
+Now use sysinternals to extract the sttrings
+```
+PS C:\Users\andy.dwyer\Desktop\Memory Analysis> .\volatility_2.6_win64_standalone.exe -f .\cridex.vmem --profile=WinXPSP2x86 memdump -p 1640 -D .
+Volatility Foundation Volatility Framework 2.6
+************************************************************************
+Writing reader_sl.exe [  1640] to 1640.dmp
+PS C:\Users\andy.dwyer\Desktop\Memory Analysis> net use *\\live.sysinternals.com\tools
+System error 67 has occurred.
+
+The network name cannot be found.
+
+PS C:\Users\andy.dwyer\Desktop\Memory Analysis> net use * \\live.sysinternals.com\tools
+Drive Z: is now connected to \\live.sysinternals.com\tools.
+
+The command completed successfully.
+```
+Now Look at the file using np++
+
+Now Look at connections
+```
+# connections
+
+PS C:\Users\andy.dwyer\Desktop\Memory Analysis> .\volatility_2.6_win64_standalone.exe -f .\cridex.vmem --profile=WinXPSP2x86 connections
+Volatility Foundation Volatility Framework 2.6
+Offset(V)  Local Address             Remote Address            Pid
+---------- ------------------------- ------------------------- ---
+0x81e87620 172.16.112.128:1038       41.168.5.140:8080         1484
+
+# conscan: Includes recently closed connections
+
+PS C:\Users\andy.dwyer\Desktop\Memory Analysis> .\volatility_2.6_win64_standalone.exe -f .\cridex.vmem --profile=WinXPSP2x86 connections
+Volatility Foundation Volatility Framework 2.6
+Offset(V)  Local Address             Remote Address            Pid
+---------- ------------------------- ------------------------- ---
+0x81e87620 172.16.112.128:1038       41.168.5.140:8080         1484
+```
+Looking for processes 
+* pslist
+* pstree
+* psscan
+
+Looking for dlls an exe is using
+* dlllist
+* dlldump
+
+Network Artifacts
+* connections
+* conscan
+
+Registry Analysis
+* hivedump
+* hivelist
+* dumpregistry
+
+
+
+
+
