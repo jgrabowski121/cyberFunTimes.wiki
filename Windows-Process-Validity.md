@@ -138,7 +138,7 @@ UAC: User account control
  * GUI Only
 * Registry Key
 
-
+```
 Registry Key for UAC:
 ```
 "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"
