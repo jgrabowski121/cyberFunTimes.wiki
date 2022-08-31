@@ -48,3 +48,4 @@ configuration files
 * /etc/profile -> system wide for interactive login shells  
 * ~/profile  
 * /etc/profile.d  
+ __Should I raise my hand?? -->>> YES__
