@@ -26,6 +26,7 @@ If PID of 1 look for services
 /etc/systemd/system  
 For ps use --forest  
 
+### Persistence 
 cronjobs  
 * You will see a capitol C
 * `sudo crontab -l -u <username>`  
@@ -35,3 +36,10 @@ cronjobs
     * `/etc/crontabs`  
     * `/etc/cron.d`  
     * ` var/spool/cron/crontabs`  
+
+timers
+
+init (system5)
+
+configuration files
+* /etc/bash_rc
