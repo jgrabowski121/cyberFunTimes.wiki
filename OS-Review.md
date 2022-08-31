@@ -46,6 +46,6 @@ configuration files
 * ~/.bashrc   
 * ~/.bash_profile  
 * /etc/profile -> system wide for interactive login shells  
-* ~/profile  
+* ~/.profile  
 * /etc/profile.d  
  __Should I raise my hand?? -->>> YES__
