@@ -49,3 +49,65 @@ configuration files
 * ~/.profile  
 * /etc/profile.d  
  __Should I raise my hand?? -->>> YES__
+
+### Windows
+* Look for strange ports
+* tcpview ->> if you have sysinternals
+
+Sysinternals
+```
+PS C:\> net use * http://live.sysinternals.com
+Drive X: is now connected to http://live.sysinternals.com.
+
+The command completed successfully.
+
+PS C:\> Get-PSDrive
+
+Name           Used (GB)     Free (GB) Provider      Root                                                                                                                                                                    CurrentLocation
+----           ---------     --------- --------      ----                                                                                                                                                                    ---------------
+Alias                                  Alias
+C                  16.51         15.48 FileSystem    C:\
+Cert                                   Certificate   \
+Env                                    Environment
+Function                               Function
+HKCU                                   Registry      HKEY_CURRENT_USER
+HKLM                                   Registry      HKEY_LOCAL_MACHINE
+Variable                               Variable
+WSMan                                  WSMan
+X                  16.51         15.48 FileSystem    \\live.sysinternals.com\DavWWWRoot
+Y                   7.74         24.26 FileSystem    \\file-server\warrior share
+y                   7.74         24.26 FileSystem    \\file-server\warrior share
+Z                  16.51         15.48 FileSystem    \\live.sysinternals.com\tools
+z                  16.51         15.48 FileSystem    \\live.sysinternals.com\tools
+```
+`netstat -anb`  
+`Get-NetTCPConnection`  
+
+Check Process
+* `Get-Process`  
+  * Get all info 
+    Get-Process svchost | select name,id,path
+
+```
+PS C:\> Get-Process svchost |select name,id,path
+
+Name      Id Path
+----      -- ----
+svchost    8 C:\windows\System32\svchost.exe
+svchost  752 C:\windows\system32\svchost.exe
+svchost  760 C:\windows\System32\svchost.exe
+svchost  784 C:\windows\system32\svchost.exe
+svchost  804 C:\windows\system32\svchost.exe
+```
+Process Explorer
+Autoruns
+taskmanager
+
+Logging ####
+* Recycle bin
+  * Get-ItemProperty 
+* bam
+* prefetch
+* jump table
+* user assist
+
