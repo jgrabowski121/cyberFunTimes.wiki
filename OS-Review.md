@@ -103,7 +103,7 @@ Process Explorer
 Autoruns
 taskmanager
 
-Logging ####
+#### Logging
 * Recycle bin
   * Get-ItemProperty 
 * bam
@@ -111,3 +111,26 @@ Logging ####
 * jump table
 * user assist
 
+#### Registry
+* reg query
+* get-item
+
+#### Scheduled task
+* Task scheduler ->> Do not look in Microsoft section
+* autoruns (sysinternals)
+
+#### Profiles
+All Users, All Hosts | $PsHome\Profile.ps1
+-- | --
+All Users, Current Host | $PsHome\Microsoft.PowerShell_profile.ps1
+Current User, All Hosts | $Home\[My]Documents\Profile.ps1
+Current User, Current Host | $Home\[My ]Documents\WindowsPowerShell\Profile.ps1
+
+>Check with text-path
+
+Mechanism: What caused it to kick off (example in a run key)
+* Do not look in drivers  
+* Do not look in DLLs  
+* Do not look in strings of DLLs  
+* Do not look in binaries  
+* You __Can__ look at .txt files and scripts  
