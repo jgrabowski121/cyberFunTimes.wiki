@@ -42,4 +42,9 @@ timers
 init (system5)
 
 configuration files
-* /etc/bash_rc
+* /etc/bash_rc -> interactive non-login shells  
+* ~/.bashrc   
+* ~/.bash_profile  
+* /etc/profile -> system wide for interactive login shells  
+* ~/profile  
+* /etc/profile.d  
